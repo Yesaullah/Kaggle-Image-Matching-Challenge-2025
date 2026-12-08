@@ -22,6 +22,7 @@ HANDOVER.md
 PLAN_rev2_backup.md
 PLAN_rev3_backup.md
 PLAN_review_GPT-6.md
+EVALUATION_PREP.md
 
 # Report: only the compiled PDF goes in the repo (LaTeX sources stay local)
 report/*
