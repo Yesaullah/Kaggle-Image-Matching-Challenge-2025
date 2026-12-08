@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+scikit-learn
+pytest
+h5py
+opencv-python
+pyyaml
+nbformat
+tqdm
+pillow
+pycolmap==4.2.1

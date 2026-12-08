@@ -1,0 +1,180 @@
+{
+ "sources": [
+  {
+   "id": "S400",
+   "type": "other",
+   "title": "Project HANDOVER.md (sections 2026-12-05 M14 quick-save variant, 2026-12-06)",
+   "authors": [
+    "project team"
+   ],
+   "year": 2026,
+   "identifiers": {
+    "path": "D:\\CV Project\\HANDOVER.md"
+   },
+   "access_level": "repository_files",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "primary": true
+  }
+ ],
+ "claims": [
+  {
+   "id": "C400",
+   "statement": "The M14 quick-save variant maps only the smallest folder in its save run so that a submittable file exists in well under an hour, while the competition rerun maps everything; therefore a hidden evaluation of any variant is a full notebook rerun (hours of GPU), not a sub-hour job.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S400"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S400",
+     "location": "HANDOVER.md lines 92-97 (2026-12-05 M14 quick-save variant)",
+     "quote": "the save run maps only the smallest folder (so a submittable version exists in well under an hour); the competition rerun maps everything"
+    }
+   ],
+   "impact": "high",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Budgeting of hidden-board A/B arms",
+   "uncertainty": "Which run produces the scored file was not verified",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C401",
+   "statement": "Estimate: a programme of single-toggle hidden A/B arms on M8 (covis 0.9, RaCo, mapper option, seed) yields +0.3 to +1.5 hidden points if any toggle sticks; P(reaching +2.4 alone) about 5-10%.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Detector spread <= 0.9 at 4k in the FlexGlue paper (C102/C204), train seed span 0.61 (C310), IMC25 writeups report tuning not carrying to the leaderboard (C318); covis effect unmeasured.",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 1",
+   "uncertainty": "Wide; hidden noise unmeasured",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C402",
+   "statement": "Estimate: consensus (medoid) selection over K incremental reconstructions per folder gives +0.2 to +0.8 hidden; retriangulation plus global BA gives +0.2 to +1.2; combined +0.4 to +1.8, not additive.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Train seed span 0.61 on the mean and per-folder sd about 1-2 (C310); Keystone IMC2021 gains of +1.1 to +2.3 AUC@3 shrinking with bag size (C103), metric not identical to camera-centre mAA.",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 2",
+   "uncertainty": "Selection proxy may not track mAA on look-alike folders",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C403",
+   "statement": "Estimate: a paper-faithful 10k single-pass re-attempt yields +3 to +8 hidden only if the unstated paper recipe is reproducible by us; probability about 10-20%, expected value about +0.5 to +1.2.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Paper reports +8.4 for 4k to 10k (C100); our train admit-all about -0.3 to -0.5 (C305) and hidden -4.81 (C005) with no identified mechanism.",
+   "impact": "high",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 3",
+   "uncertainty": "Probability is judgment, not measured",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C404",
+   "statement": "Estimate: rotation/crop retries for unregistered images give +0.3 to +1.0 hidden, feed-forward placement adds +0.0 to +0.4; P(>= +2.4) below 5%.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Audit oracle fill-unregistered +3.69 (C311) with an assumed 10-30% realistically recoverable at lower accuracy; feed-forward poses worse than SfM (C106).",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 4",
+   "uncertainty": "Recoverable fraction unknown",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C405",
+   "statement": "Assumption: no single candidate has more than about 5% chance of delivering +2.4 hidden alone; stacking Candidates 1, 2 and 4 may reach +1 to +3 with large uncertainty.",
+   "claim_type": "assumption",
+   "category": "other",
+   "source_ids": [],
+   "basis": "Sum of estimates C401, C402, C404 with sub-additivity.",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Comparison sketch",
+   "uncertainty": "High",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C406",
+   "statement": "Assumption: a hidden rerun costs about 3-6 GPU-h of quota and counts against the weekly quota; charge unverified. Under ~30 GPU-h/week for experiments, roughly 6-10 hidden arms fit in two weeks.",
+   "claim_type": "assumption",
+   "category": "cost",
+   "source_ids": [],
+   "basis": "M8 hidden rerun about 3 h (docs/M8.md via C308), M11 train run 5.3 h (C300).",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 1 budgeting",
+   "uncertainty": "Quota accounting for reruns unknown",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C407",
+   "statement": "Hypothesis: the paper's 10k row differs from our 10k run in detector (RaCo), covisibility threshold (0.9), 10k-specific model input or sparse-to-dense mode, pair selection or mapper budget.",
+   "claim_type": "hypothesis",
+   "category": "method",
+   "source_ids": [],
+   "basis": "Paper does not describe the IMC pipeline (C101); RaCo best detector in its tables (C102).",
+   "impact": "high",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 3",
+   "uncertainty": "Test: direct read of Table 5 caption and Section 4.5; train admit-all pilot on swing folders",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C408",
+   "statement": "Hypothesis: hidden run-to-run noise of an unchanged notebook has sd about 0.3-1.0 points; measurable by one M8 rerun with a different mapper seed.",
+   "claim_type": "hypothesis",
+   "category": "limitation",
+   "source_ids": [],
+   "basis": "Train mean seed span 0.61 (C310); hidden has fewer, unknown folders so noise is plausibly larger.",
+   "impact": "high",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 1 validity",
+   "uncertainty": "Only one hidden observation of M8 exists",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C409",
+   "statement": "Estimate of effort and compute: Cand 1 about 12-20 GPU-h and 1 engineer-day; Cand 2 about 0 GPU for pilots, 3-4 GPU-h per hidden arm, 3-5 engineer-days; Cand 3 pilot 4-6 GPU-h, full attempt 6-8 GPU-h, 4-6 engineer-days; Cand 4 1-2 GPU-h pilot, 3-7 engineer-days.",
+   "claim_type": "estimate",
+   "category": "cost",
+   "source_ids": [],
+   "basis": "Matching 6-7 pairs/s and mapper 2.0 vs 7.3 s/image from project arms (C303), train run timings (C300).",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "All candidates",
+   "uncertainty": "Engineer-days are judgment; GPU-h scale with folder sizes",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06"
+  }
+ ]
+}

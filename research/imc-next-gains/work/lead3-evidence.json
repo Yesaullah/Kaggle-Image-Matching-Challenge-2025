@@ -1,0 +1,21 @@
+{"sources": [
+  {"id": "S007", "type": "other", "title": "build/m11 arms results: arms_a (k4s0/k4s1/k4s2), arms_b (k10up), arms_c (k10s1) per-folder score, mAA, clustering, registered, models", "authors": ["project team"], "year": 2026,
+   "identifiers": {"path": "build/m11/arms_{a,b,c}/m11_arms_*_results.json"}, "retrieved_at": "2026-12-06", "accessed_via": "Bash (python analysis by lead)", "access_level": "repository_files", "primary": true},
+  {"id": "S008", "type": "repository", "title": "imc/features.py (DaD detector preprocessing) and train image sizes (PIL scan of data/train, script work/imgsize.py)", "authors": ["project team"], "year": 2026,
+   "identifiers": {"path": "imc/features.py; data/train"}, "retrieved_at": "2026-12-06", "accessed_via": "Grep + PowerShell python", "access_level": "repository_files", "primary": true}
+],
+"claims": [
+  {"id": "C007", "statement": "Decomposing the train 10k-vs-4k arms (2 seeds vs 3 seeds, all 13 folders, no guard): mean score -0.33 = mAA -0.97 and clustering -0.76. Where registration is unchanged, 10k LOWERS pose accuracy: ETs mAA -9.94 (19=19 registered), pt_stpeters -4.89, pt_sacrecoeur -3.43, pt_brandenburg -1.46, fbk_vineyard -4.11 (163 vs 162.5), heritage -2.46. 10k gains only where it registers more images: stairs mAA +5.28 (33.3->39.5 registered), amy +4.78 (187->195), lizard +4.55 (188->194); stairs and lizard lose clustering (-5.88, -2.94).",
+   "claim_type": "observed", "category": "performance", "source_ids": ["S007"],
+   "evidence_locations": [{"source_id": "S007", "location": "scores.<arm>.<folder>.{score,mAA,clustering} and folders.<arm>.<folder>.{registered,models}; lead analysis 2026-12-06"}],
+   "performance_context": {"dataset": "IMC25 train, 13 folders", "metric": "official score, mAA, clustering (per folder, mean over seeds)", "setting": "cached FlexGlue matches, 4k (3 seeds) vs merged-10k (2 seeds), covis 0.7, pycolmap incremental, no time guard", "hardware": "Kaggle CPU kernels", "baseline": "4k seed mean", "value": "mean dScore -0.33, dmAA -0.97, dClust -0.76"},
+   "impact": "high", "verification_status": "verified_primary", "polarity": "negative",
+   "applicability": "Gives a mechanism for the hidden 10k loss: extra matches degrade camera accuracy on folders that were already registered; a hidden set without stairs-like fragmented folders would lose. Also argues against using 10k matches to refine 4k poses (adversarial O8).", "uncertainty": "2 vs 3 seeds; 13 folders; merged arms (10k on kept pairs) approximate pure 10k.",
+   "recorded_by": "lead", "recorded_at": "2026-12-06", "audit_waiver_reason": "Deterministic recomputation from project result files; evidence-verifier may re-run."},
+  {"id": "C008", "statement": "The DaD detector rescales every image so that its long side equals detect_resize=1024 (scale = resize / max(w, h)), i.e. it UPSAMPLES smaller images. Train image long sides: ETs median 640 (min 300), fbk_vineyard 640, amy 1024, lizard 1024, PhotoTourism ~1040, stairs 1280, haiper 1920; overall median 1024, 44% above 1024 and 9% at or above 1500. So on 640 px folders, 4k keypoints are taken on a 1.6x upsampled image and 10k keypoints are about one per 31 native pixels^2.",
+   "claim_type": "observed", "category": "implementation", "source_ids": ["S008"],
+   "evidence_locations": [{"source_id": "S008", "location": "imc/features.py line 105", "quote": "scale = dad_model.resize / max(w, h)"}],
+   "impact": "high", "verification_status": "verified_primary", "polarity": "neutral",
+   "applicability": "Supports hypothesis H-08: keypoint density relative to native resolution controls pose accuracy; the folders where 10k hurt most (ETs, vineyard) are the 640 px ones. Higher-resolution detection would help few train folders (most are at or below ~1040 px).", "uncertainty": "Hidden image sizes unknown; DaD's internal handling of upsampled inputs not inspected; PT folders (~1040 px, no upsampling) also lost under 10k, so density is not the only factor.",
+   "recorded_by": "lead", "recorded_at": "2026-12-06", "audit_waiver_reason": "Direct code read and file scan by the lead."}
+]}

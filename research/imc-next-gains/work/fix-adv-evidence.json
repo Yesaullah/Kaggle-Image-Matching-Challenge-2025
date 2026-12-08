@@ -1,0 +1,86 @@
+{
+ "sources": [],
+ "claims": [
+  {
+   "id": "C604",
+   "statement": "Estimated hidden single-run noise: from 4k seed train means (73.32/73.93/73.36, sd about 0.34 at 13 folders, C310) the per-folder RMS is about 1.2; with about 9 hidden folders (1,300 images / about 150) sigma_run is about 0.4 and sigma of a two-run difference about 0.58. A +0.7 acceptance rule is 1.2 sigma: about 11% false accept per null arm, about 37% across 4 null arms, about 60% across 8. Mapper-seed noise only; matching nondeterminism and 10k variance excluded.",
+   "claim_type": "estimate",
+   "category": "limitation",
+   "source_ids": [],
+   "impact": "high",
+   "verification_status": "partially_verified",
+   "audit_waiver_reason": "Estimate; verified only by the lead running 2 extra M8 hidden reruns.",
+   "polarity": "negative",
+   "applicability": "Candidate 1 acceptance rule.",
+   "uncertainty": "Hidden folder count unknown (N=5-6 gives sigma 0.5-0.6); Gaussian and independence assumptions; seed-only noise. Lead audit 2026-12-06: inputs (C310/C503 seed means, C005 Kaggle API read) re-checked and accurate; the derived quantity remains an estimate.",
+   "recorded_by": "adversarial-reviewer",
+   "recorded_at": "2026-12-06",
+   "basis": "Train 4k seed means (C310/C503) scaled by sqrt(13/9) for an assumed 9 hidden folders; Gaussian false-accept arithmetic.",
+   "audited_by": "lead"
+  },
+  {
+   "id": "C605",
+   "statement": "The public leaderboard shows 68.04 for our team although a later submission (M11 10k, 63.23) scored lower, which indicates the board displays best-of (or a pinned) score; if grading uses the board, failed arms cost nothing but quota and E[max] over arms is the relevant quantity. M8's 68.04 is itself a selected best, so a re-run of M8 is expected to regress.",
+   "claim_type": "estimate",
+   "category": "other",
+   "source_ids": [],
+   "impact": "high",
+   "verification_status": "partially_verified",
+   "audit_waiver_reason": "Inference from C005 (lead-observed Kaggle API data); needs Kaggle UI/rubric check.",
+   "polarity": "neutral",
+   "applicability": "Decides whether variance-seeking and seed re-draws are legitimate improvements.",
+   "uncertainty": "User may have pinned M8; course rubric may use latest. Lead audit 2026-12-06: inputs (C310/C503 seed means, C005 Kaggle API read) re-checked and accurate; the derived quantity remains an estimate.",
+   "recorded_by": "adversarial-reviewer",
+   "recorded_at": "2026-12-06",
+   "basis": "Kaggle API leaderboard/submissions read by the lead (C005): 68.04 remains shown after the later 63.23 submission.",
+   "audited_by": "lead"
+  },
+  {
+   "id": "C607",
+   "statement": "Estimate: P(at least one hidden board score >= 70.43 (3rd place) within 2 weeks, about 8 arms, best-of) is about 10-15%, mostly from stacking small gains plus favourable noise; P(>= 77.1 for 2nd) < 2%; expected total of evidence-backed items about +1 to +1.5.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "impact": "high",
+   "verification_status": "partially_verified",
+   "audit_waiver_reason": "Reviewer judgement; no source can verify it.",
+   "polarity": "negative",
+   "applicability": "Answer to RQ-12 (a).",
+   "uncertainty": "Wide; depends on M14 outcome, hidden folder count and arm count. Lead audit 2026-12-06: inputs (C310/C503 seed means, C005 Kaggle API read) re-checked and accurate; the derived quantity remains an estimate.",
+   "recorded_by": "adversarial-reviewer",
+   "recorded_at": "2026-12-06",
+   "basis": "Reviewer judgement combining candidate gain estimates (C401-C404), noise estimate C604 and best-of draws C605.",
+   "performance_context": {
+    "dataset": "IMC25 ongoing hidden test",
+    "metric": "Kaggle score",
+    "setting": "reviewer probability estimate over ~8 hidden arms, best-of",
+    "hardware": "Kaggle T4x2",
+    "baseline": "68.04 (M8)",
+    "value": "P(>=70.43) 10-15%; P(>=77.1) <2%"
+   },
+   "audited_by": "lead"
+  },
+  {
+   "id": "C609",
+   "statement": "The paper's 4k row (65.65) is below our 4k pipeline (68.04) on the same ongoing board, so the paper's +8.4 gain from 10k is measured from a lower baseline and likely compresses on our stack; this is a hypothesis that weakens the case for a paper-faithful 10k re-attempt, in addition to C004 (recipe unstated) and C305 (train admit-all -0.5).",
+   "claim_type": "hypothesis",
+   "category": "performance",
+   "source_ids": [],
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "negative",
+   "applicability": "Cand 3.",
+   "uncertainty": "Depends on C100 being on the same board/protocol as C005; unverified by me.",
+   "recorded_by": "adversarial-reviewer",
+   "recorded_at": "2026-12-06",
+   "performance_context": {
+    "dataset": "IMC25 ongoing hidden test",
+    "metric": "Kaggle score",
+    "setting": "paper FlexGlue 4k+filter row vs our M8 4k pipeline; different pipelines, not directly comparable",
+    "hardware": "Kaggle (paper hardware for submission not reported)",
+    "baseline": "paper 4k 65.65",
+    "value": "ours 68.04"
+   }
+  }
+ ]
+}

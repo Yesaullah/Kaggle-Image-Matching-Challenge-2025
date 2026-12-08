@@ -1,0 +1,99 @@
+{
+ "sources": [],
+ "claims": [
+  {
+   "id": "C401",
+   "statement": "Estimate: a programme of single-toggle hidden A/B arms on M8 (covis 0.9, RaCo, mapper option, seed) yields +0.3 to +1.5 hidden points if any toggle sticks; P(reaching +2.4 alone) about 5-10%.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Detector spread <= 0.9 at 4k in the FlexGlue paper (C102/C204), train seed span 0.61 (C310), IMC25 writeups report tuning not carrying to the leaderboard (C318); covis effect unmeasured.",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 1",
+   "uncertainty": "Wide; hidden noise unmeasured",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06",
+   "performance_context": {
+    "dataset": "IMC25 ongoing hidden test (projected)",
+    "metric": "Kaggle score",
+    "setting": "architect estimate for the candidate, not measured",
+    "hardware": "Kaggle T4x2 (planned)",
+    "baseline": "M8 68.04",
+    "value": "see statement"
+   }
+  },
+  {
+   "id": "C402",
+   "statement": "Estimate: consensus (medoid) selection over K incremental reconstructions per folder gives +0.2 to +0.8 hidden; retriangulation plus global BA gives +0.2 to +1.2; combined +0.4 to +1.8, not additive.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Train seed span 0.61 on the mean and per-folder sd about 1-2 (C310); Keystone IMC2021 gains of +1.1 to +2.3 AUC@3 shrinking with bag size (C103), metric not identical to camera-centre mAA.",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 2",
+   "uncertainty": "Selection proxy may not track mAA on look-alike folders",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06",
+   "performance_context": {
+    "dataset": "IMC25 ongoing hidden test (projected)",
+    "metric": "Kaggle score",
+    "setting": "architect estimate for the candidate, not measured",
+    "hardware": "Kaggle T4x2 (planned)",
+    "baseline": "M8 68.04",
+    "value": "see statement"
+   }
+  },
+  {
+   "id": "C403",
+   "statement": "Estimate: a paper-faithful 10k single-pass re-attempt yields +3 to +8 hidden only if the unstated paper recipe is reproducible by us; probability about 10-20%, expected value about +0.5 to +1.2.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Paper reports +8.4 for 4k to 10k (C100); our train admit-all about -0.3 to -0.5 (C305) and hidden -4.81 (C005) with no identified mechanism.",
+   "impact": "high",
+   "verification_status": "unverifiable",
+   "polarity": "neutral",
+   "applicability": "Candidate 3",
+   "uncertainty": "Probability is judgment, not measured [evidence-verifier 2026-12-06] Estimate with no basis source and no evidence locations; probability and expected value are judgment. Nothing to audit beyond noting that the premise (paper recipe unreproducible) is supported by C004/C100.",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06",
+   "audited_by": "evidence-verifier",
+   "verification_note": "Estimate with no basis source and no evidence locations; probability and expected value are judgment. Nothing to audit beyond noting that the premise (paper recipe unreproducible) is supported by C004/C100.",
+   "performance_context": {
+    "dataset": "IMC25 ongoing hidden test (projected)",
+    "metric": "Kaggle score",
+    "setting": "architect estimate for the candidate, not measured",
+    "hardware": "Kaggle T4x2 (planned)",
+    "baseline": "M8 68.04",
+    "value": "see statement"
+   }
+  },
+  {
+   "id": "C404",
+   "statement": "Estimate: rotation/crop retries for unregistered images give +0.3 to +1.0 hidden, feed-forward placement adds +0.0 to +0.4; P(>= +2.4) below 5%.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [],
+   "basis": "Audit oracle fill-unregistered +3.69 (C311) with an assumed 10-30% realistically recoverable at lower accuracy; feed-forward poses worse than SfM (C106).",
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Candidate 4",
+   "uncertainty": "Recoverable fraction unknown",
+   "recorded_by": "solution-architect",
+   "recorded_at": "2026-12-06",
+   "performance_context": {
+    "dataset": "IMC25 ongoing hidden test (projected)",
+    "metric": "Kaggle score",
+    "setting": "architect estimate for the candidate, not measured",
+    "hardware": "Kaggle T4x2 (planned)",
+    "baseline": "M8 68.04",
+    "value": "see statement"
+   }
+  }
+ ]
+}

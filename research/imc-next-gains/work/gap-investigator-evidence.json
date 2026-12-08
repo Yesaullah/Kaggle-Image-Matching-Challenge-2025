@@ -1,0 +1,904 @@
+{
+ "sources": [
+  {
+   "id": "S300",
+   "type": "documentation",
+   "title": "HANDOVER.md (project handover log, sections 2026-11-30 to 2026-12-06)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "HANDOVER.md"
+   }
+  },
+  {
+   "id": "S301",
+   "type": "other",
+   "title": "build/m11/run_v2/run_report.json (m11_run v2 train save run)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "build/m11/run_v2/run_report.json"
+   }
+  },
+  {
+   "id": "S302",
+   "type": "other",
+   "title": "build/m11/run_v2/scores.csv (offline train scores of m11_run v2)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "build/m11/run_v2/scores.csv"
+   }
+  },
+  {
+   "id": "S303",
+   "type": "other",
+   "title": "build/m11/table.md (M11 arms table and decision rule)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "build/m11/table.md"
+   }
+  },
+  {
+   "id": "S304",
+   "type": "other",
+   "title": "build/m10/audit_run/m10_out/audit.md (M10 loss audit)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "build/m10/audit_run/m10_out/audit.md"
+   }
+  },
+  {
+   "id": "S305",
+   "type": "other",
+   "title": "build/m8/kaggle_run/run_report.json (M8 train run report)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Grep",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "build/m8/kaggle_run/run_report.json"
+   }
+  },
+  {
+   "id": "S306",
+   "type": "repository",
+   "title": "imc/runner.py (remap_one, lines 472-525)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "imc/runner.py"
+   }
+  },
+  {
+   "id": "S307",
+   "type": "repository",
+   "title": "imc/safe_csv.py (replace_folder)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Grep",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "imc/safe_csv.py"
+   }
+  },
+  {
+   "id": "S308",
+   "type": "documentation",
+   "title": "docs/M11.md (upgrade design and hidden-size budget arithmetic)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Grep",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "docs/M11.md"
+   }
+  },
+  {
+   "id": "S309",
+   "type": "documentation",
+   "title": "docs/M8.md (M8 hidden rerun about 3 h, public 68.04)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Grep",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "docs/M8.md"
+   }
+  },
+  {
+   "id": "S310",
+   "type": "other",
+   "title": "configs/default.yaml (guard and upgrade blocks)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Grep",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "configs/default.yaml"
+   }
+  },
+  {
+   "id": "S311",
+   "type": "repository",
+   "title": "imc/upgrade.py (DEFAULTS, pair selection, assemble)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "imc/upgrade.py"
+   }
+  },
+  {
+   "id": "S312",
+   "type": "other",
+   "title": "build/m10/weak_folders.md (weak-folder diagnosis from M8 run)",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Read",
+   "access_level": "repository_files",
+   "primary": true,
+   "identifiers": {
+    "path": "build/m10/weak_folders.md"
+   }
+  },
+  {
+   "id": "S313",
+   "type": "preprint",
+   "title": "Doppelgangers: Learning to Disambiguate Images of Similar Structures",
+   "authors": [
+    "Ruojin Cai",
+    "Joseph Tung",
+    "Qianqian Wang",
+    "Hadar Averbuch-Elor",
+    "Bharath Hariharan",
+    "Noah Snavely"
+   ],
+   "year": 2023,
+   "url": "https://arxiv.org/abs/2309.02420",
+   "identifiers": {
+    "arxiv": "2309.02420"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "mcp__arxiv__search_papers",
+   "access_level": "abstract_only",
+   "primary": true
+  },
+  {
+   "id": "S314",
+   "type": "repository",
+   "title": "ruojincai/doppelgangers GitHub repository page",
+   "url": "https://github.com/ruojincai/doppelgangers",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "WebFetch",
+   "access_level": "web_page",
+   "primary": true
+  },
+  {
+   "id": "S315",
+   "type": "preprint",
+   "title": "Doppelgangers++: Improved Visual Disambiguation with Geometric 3D Features",
+   "authors": [
+    "Yuanbo Xiangli",
+    "Ruojin Cai",
+    "Hanyu Chen",
+    "Jeffrey Byrne",
+    "Noah Snavely"
+   ],
+   "year": 2024,
+   "url": "https://arxiv.org/abs/2412.05826",
+   "identifiers": {
+    "arxiv": "2412.05826"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "mcp__arxiv__search_papers",
+   "access_level": "abstract_only",
+   "primary": true
+  },
+  {
+   "id": "S316",
+   "type": "preprint",
+   "title": "XDG: Accelerated Visual Disambiguation",
+   "authors": [
+    "Gonglin Chen",
+    "Ben Southall",
+    "Hanyuan Xiao",
+    "Yajie Zhao"
+   ],
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2608.29733",
+   "identifiers": {
+    "arxiv": "2608.29733"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "mcp__arxiv__get_abstract",
+   "access_level": "abstract_only",
+   "primary": true
+  },
+  {
+   "id": "S317",
+   "type": "repository",
+   "title": "xtcpete/xdg GitHub repository page",
+   "url": "https://github.com/xtcpete/xdg",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "WebFetch",
+   "access_level": "web_page",
+   "primary": true
+  },
+  {
+   "id": "S318",
+   "type": "preprint",
+   "title": "MVDG: Efficient Multi-view 3D Disambiguation on Unconstrained Real-World Images",
+   "authors": [
+    "Hanyuan Xiao",
+    "Gonglin Chen",
+    "Haolin Xiong",
+    "Wenbin Teng",
+    "Haiwei Chen",
+    "Yajie Zhao"
+   ],
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2610.01098",
+   "identifiers": {
+    "arxiv": "2610.01098"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "mcp__arxiv__get_abstract",
+   "access_level": "abstract_only",
+   "primary": true
+  },
+  {
+   "id": "S319",
+   "type": "preprint",
+   "title": "HiSfM: Disambiguating Structure-from-Motion via Scaffold-Anchored Hierarchical Reconstruction",
+   "authors": [
+    "Ziding Zhao",
+    "Hainan Cui",
+    "Peilin Tao",
+    "Shuhan Shen"
+   ],
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2609.04718",
+   "identifiers": {
+    "arxiv": "2609.04718"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "mcp__arxiv__get_abstract",
+   "access_level": "abstract_only",
+   "primary": true
+  },
+  {
+   "id": "S320",
+   "type": "paper",
+   "title": "Network Principles for SfM: Disambiguating Repeated Structures with Local Context",
+   "authors": [
+    "Kyle Wilson",
+    "Noah Snavely"
+   ],
+   "year": 2013,
+   "url": "https://openaccess.thecvf.com/content_iccv_2013/html/Wilson_Network_Principles_for_2013_ICCV_paper.html",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "WebSearch",
+   "access_level": "metadata_only",
+   "primary": true
+  },
+  {
+   "id": "S321",
+   "type": "blog",
+   "title": "kaggle IMC2025コンペ 上位解法まとめ (Zenn, summary of top IMC2025 solutions)",
+   "url": "https://zenn.dev/yume_neko/articles/bee802ebf8b4d0",
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "WebFetch",
+   "access_level": "web_page",
+   "primary": false
+  }
+ ],
+ "claims": [
+  {
+   "id": "C300",
+   "statement": "m11_run v2 (train save run) took 19,077 s total (match 7,004 s, upgrade 1,426 s, map 10,306 s) against cheap_end 26,100 s and map_end 28,200 s; 9 folders were admitted for 10k remap, 8 replaced (vineyard kept 4k), and 4 PhotoTourism folders were skipped_time.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S301"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S301",
+     "location": "run_report.json phases, deadline, upgrade.folders[*].decision, total_s"
+    }
+   ],
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent file read; numbers recomputable from the cited JSON",
+   "polarity": "neutral",
+   "applicability": "Train save run; hidden rerun logs are not visible to the team.",
+   "uncertainty": "Low for the train run; says nothing about hidden folder sizes.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C301",
+   "statement": "The four skipped PhotoTourism folders missed upgrade admission narrowly: need_s 19,620 to 20,551 s versus left_s about 19,430 s.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S301"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S301",
+     "location": "upgrade.folders pt_piazzasanmarco_grandplace, pt_stpeters_stpauls, pt_brandenburg_british_buckingham, pt_sacrecoeur_trevi_tajmahal estimate blocks"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "neutral",
+   "applicability": "Train run with 1,945 images; with about 1,300 hidden images the same estimates would likely admit all folders (estimate).",
+   "uncertainty": "Hidden folder sizes unknown.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C302",
+   "statement": "Per-folder train deltas of m11_run v2 versus M8: stairs +18.81, amy +9.99, lizard +1.10, heritage -0.88, ETs -7.41, church -1.05, haiper -0.23, dioscuri -0.13, vineyard (not replaced) -1.08; sum +19.1 over 13 folders equals +1.47, matching the reported +1.48.",
+   "claim_type": "observed",
+   "category": "performance",
+   "source_ids": [
+    "S302",
+    "S304"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S302",
+     "location": "scores.csv rows"
+    },
+    {
+     "source_id": "S304",
+     "location": "audit.md main table, score column"
+    }
+   ],
+   "performance_context": {
+    "dataset": "IMC25 train, 13 folders (1,945 images)",
+    "metric": "official IMC25 per-folder score, percent",
+    "setting": "offline scoring of save run; single run each",
+    "hardware": "Kaggle T4 (save run)",
+    "baseline": "M8 offline run, mean 73.74",
+    "value": "mean 75.22 vs 73.74 (+1.48)"
+   },
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent file read; arithmetic recomputed from two files",
+   "polarity": "neutral",
+   "applicability": "Train only.",
+   "uncertainty": "Single draw per folder; vineyard -1.08 shows base noise on an unreplaced folder.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C303",
+   "statement": "Four of the eight replaced folders were equal-count swaps (ETs 19=19, haiper 54=54, church 76=76, dioscuri 138=138) with a combined train cost of -8.82 points (-0.68 on the 13-folder mean), dominated by ETs -7.41.",
+   "claim_type": "observed",
+   "category": "limitation",
+   "source_ids": [
+    "S301",
+    "S302",
+    "S304"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S301",
+     "location": "upgrade.folders registered_before / registered_after"
+    },
+    {
+     "source_id": "S302",
+     "location": "scores.csv"
+    }
+   ],
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent file read; arithmetic recomputable",
+   "polarity": "negative",
+   "applicability": "Motivates the M14 strict-gain rule, but see C306.",
+   "uncertainty": "Single draw per folder.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C304",
+   "statement": "In the all-folder arms table (no time guard), 10k gives a guarded mean delta of -0.33 and raw median -0.28 versus a required +0.77; the score rule is FAIL. Mapper time is 7.28 s/image at 10k vs about 2.0 at 4k (max 14.08 s/image on amy_gardens).",
+   "claim_type": "observed",
+   "category": "performance",
+   "source_ids": [
+    "S303"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S303",
+     "location": "Decision table and Mapper time table",
+     "quote": "k10up+k10s1 | 13 / 13 | 73.54 | 73.20 | -0.33 | 0.77"
+    }
+   ],
+   "performance_context": {
+    "dataset": "IMC25 train, 13 folders",
+    "metric": "official per-folder score mean, percent",
+    "setting": "4k seeds s0-s2 vs 10k seeds k10up, k10s1, all folders mapped",
+    "hardware": "Kaggle (GPU match, CPU map arms)",
+    "baseline": "4k base seeds mean 73.54",
+    "value": "-0.33 guarded mean delta"
+   },
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent file read",
+   "polarity": "negative",
+   "applicability": "Train; 10k was rejected on train before the hidden re-test.",
+   "uncertainty": "Two 10k seeds only; amy seeds disagree 46.99 vs 28.32.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C305",
+   "statement": "Admit-all expectation of 10k versus M8 on train is about -0.52 on the 13-folder mean (sum of per-folder deltas -6.81: arms 10k means minus M8 audit scores), versus the +1.48 actually seen in run_v2; the skipped PT folders (about -0.53 expected), a high stairs gain (+18.8 vs expected +8.3) and a high amy gain (+10.0 vs expected +0.8) account for about +2.0 of selection or luck.",
+   "claim_type": "estimate",
+   "category": "performance",
+   "source_ids": [
+    "S302",
+    "S303",
+    "S304"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S303",
+     "location": "arms table k10up and k10s1 columns"
+    },
+    {
+     "source_id": "S304",
+     "location": "audit.md score column"
+    }
+   ],
+   "performance_context": {
+    "dataset": "IMC25 train, 13 folders",
+    "metric": "mean of per-folder scores, percent",
+    "setting": "mean of two 10k seeds minus M8 audit value per folder",
+    "hardware": "not reported",
+    "baseline": "M8 train 73.74",
+    "value": "about -0.52"
+   },
+   "impact": "high",
+   "verification_status": "partially_verified",
+   "audit_waiver_reason": "own arithmetic from two project files; needs a second reader",
+   "polarity": "negative",
+   "applicability": "Predicts what hidden should show if the train distribution applied; the hidden result was -4.81.",
+   "uncertainty": "Two 10k seeds, M8 is a single draw, amy's M8 value is above the 4k seed mean (31.67). Standard error not computed per folder.",
+   "basis": "per-folder arithmetic on arms means and M8 audit scores",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C306",
+   "statement": "Heritage registered strictly more images after the 10k remap (162 to 166, 10 models) and still lost 0.88 points, so a strict-gain rule does not guarantee a non-negative swap.",
+   "claim_type": "observed",
+   "category": "limitation",
+   "source_ids": [
+    "S301",
+    "S302",
+    "S304"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S301",
+     "location": "upgrade.folders.imc2023_heritage registered_before/registered_after"
+    },
+    {
+     "source_id": "S302",
+     "location": "scores.csv imc2023_heritage 88.58"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "negative",
+   "applicability": "M14 acceptance rule (min_registered_gain 1).",
+   "uncertainty": "One folder, one draw; difference -0.88 is within per-folder noise on some folders.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C307",
+   "statement": "runner.remap_one rejects a remap only when status is killed, mapper_error, stage_error or invalid (or no assignment); a partial (cancelled, models kept) remap proceeds to replace_folder, which checks only the registered count. So a partial remap can replace a folder.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S306",
+    "S307"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S306",
+     "location": "imc/runner.py line 508",
+     "quote": "if res.status in (\"killed\", \"mapper_error\", \"stage_error\", \"invalid\") or not asg:"
+    },
+    {
+     "source_id": "S307",
+     "location": "imc/safe_csv.py replace_folder lines 75-98"
+    }
+   ],
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent code read; whether it occurred on hidden is unobservable",
+   "polarity": "negative",
+   "applicability": "Hidden robustness: a risk only when a remap hits its cap.",
+   "uncertainty": "No train remap hit its cap (largest 10k t_map 2,091 s of 4,000 s); occurrence on hidden unknown. Whether the mapper returns status partial on cancellation was inferred from the base-pass amy entry in S301 (status partial, InterruptedError).",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C308",
+   "statement": "The M8 hidden rerun took about 3 h.",
+   "claim_type": "reported",
+   "category": "implementation",
+   "source_ids": [
+    "S309"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S309",
+     "location": "docs/M8.md result line",
+     "quote": "Rerun took about 3 h."
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "neutral",
+   "applicability": "Basis for the hidden time-budget estimate.",
+   "uncertainty": "Team-written note; run logs themselves not in our files.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C309",
+   "statement": "Estimated hidden time budget for the m11_run pipeline: about 10.8k s (M8) + about 3.0k s upgrade matching + about 9.5k s serial remaps = about 23.3k s versus map_end 28,200 s (margin about 5k s, about 20%); at 1.3x the per-image 10k cost it reaches about 26k s.",
+   "claim_type": "estimate",
+   "category": "implementation",
+   "source_ids": [
+    "S301",
+    "S303",
+    "S305",
+    "S308",
+    "S309"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S308",
+     "location": "docs/M11.md line 62 budget arithmetic"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "unverifiable",
+   "polarity": "neutral",
+   "applicability": "Time-outs are unlikely to dominate; truncated remaps revert to 4k rows except via C307.",
+   "uncertainty": "High: hidden folder sizes unknown, mapper time is superlinear in folder size (amy 14 s/image at 200 images), kept-pair count scaled linearly from train.",
+   "basis": "27.5k kept pairs on train x 1300/1945 at 6-6.5 pairs/s; 7.3 s/image x 1300; M8 hidden about 3 h",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C310",
+   "statement": "Mapper-seed variance at 4k is small on the train mean: base seeds give 73.32, 73.93, 73.36 (range 0.61), while per-folder 10k seeds can differ by 18.7 points on amy_gardens (46.99 vs 28.32) versus 3.2 points at 4k.",
+   "claim_type": "observed",
+   "category": "limitation",
+   "source_ids": [
+    "S303",
+    "S300"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S303",
+     "location": "arms table amy_gardens row"
+    },
+    {
+     "source_id": "S300",
+     "location": "HANDOVER.md 2026-12-01 RESULTS line",
+     "quote": "Base seeds 73.32 / 73.93 / 73.36"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "negative",
+   "applicability": "Seed variance cannot alone explain -4.81 but is larger at 10k on hard folders.",
+   "uncertainty": "Two 10k seeds.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C311",
+   "statement": "M10 audit on 13 train folders (base 73.74), counterfactuals not additive: GT poses +13.33 (amy +59.5, ETs +35.1), oracle scene split +3.85 (vineyard +33.1, haiper +16.9), fill unregistered +3.69 (stairs +35.8), drop wrong members -1.19.",
+   "claim_type": "observed",
+   "category": "limitation",
+   "source_ids": [
+    "S304"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S304",
+     "location": "audit.md main table, mean row"
+    }
+   ],
+   "performance_context": {
+    "dataset": "IMC25 train, 13 folders",
+    "metric": "official per-folder score mean, percent",
+    "setting": "counterfactual replacement of poses/labels using GT",
+    "hardware": "Kaggle CPU/GPU",
+    "baseline": "M8 73.74",
+    "value": "+13.33 / +3.85 / +3.69 / -1.19"
+   },
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent file read",
+   "polarity": "neutral",
+   "applicability": "Upper bounds, not achievable gains.",
+   "uncertainty": "Oracle numbers depend on train filenames and GT leakage for split.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C312",
+   "statement": "After the rejected calibration, 640 px, exhaustive-pair and 10k experiments, no tested change moved the pose-accuracy pool (+13.3) on the train mean: shared camera per size -16.1/-15.5/-14.4, SIMPLE_PINHOLE -2.45, 2 px verify +0.16/-0.27, 640 px -0.30 (merged +0.56, amy-driven), 10k -0.33.",
+   "claim_type": "observed",
+   "category": "limitation",
+   "source_ids": [
+    "S300",
+    "S303"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S300",
+     "location": "HANDOVER.md RESULTS 2026-12-05/06 and arms640 lines"
+    }
+   ],
+   "performance_context": {
+    "dataset": "IMC25 train, 13 folders",
+    "metric": "paired mean delta vs 4k seeds, percent",
+    "setting": "CPU arms on cached matches or re-matched stores",
+    "hardware": "Kaggle",
+    "baseline": "k4s0/k4s1 4k seeds",
+    "value": "see statement"
+   },
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "audit_waiver_reason": "single-agent file read",
+   "polarity": "negative",
+   "applicability": "Gap G-RQ07a supported: pose accuracy remains unaddressed.",
+   "uncertainty": "Exhaustive-pair result (about 0) is taken from the brief and project memory, not re-read.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C313",
+   "statement": "The Doppelgangers repository (ICCV 2023 pairwise classifier) shows an MIT license; licence of the pretrained classifier weights, the LoFTR checkpoint it needs and the datasets is not stated on the page.",
+   "claim_type": "observed",
+   "category": "licensing",
+   "source_ids": [
+    "S314",
+    "S313"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S314",
+     "location": "repository landing page, license sidebar and weights section"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "partially_verified",
+   "polarity": "neutral",
+   "applicability": "Permissive-code candidate for pairwise disambiguation; weights licence unverified.",
+   "uncertainty": "LICENSE file and weight terms not opened; page read through a summarising fetch tool.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C314",
+   "statement": "XDG (2026) fine-tunes Depth Anything 3 with LoRA adapters as a pairwise doppelganger classifier, claims more than 3x inference speedup over the state-of-the-art disambiguation method; its repo states Apache-2.0 covering code and checkpoint, while the vendored Depth Anything 3 retains its own license (not read).",
+   "claim_type": "reported",
+   "category": "licensing",
+   "source_ids": [
+    "S316",
+    "S317"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S316",
+     "location": "abstract"
+    },
+    {
+     "source_id": "S317",
+     "location": "repository page, license section"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "partially_verified",
+   "polarity": "positive",
+   "applicability": "Possible permissive pairwise disambiguator; no IMC25 evidence.",
+   "uncertainty": "Base model licence unread; benchmark numbers not read; abstract only.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C315",
+   "statement": "MVDG (2026) is a multi-view doppelganger disambiguator built on VGGT that replaces O(n^2) pairwise inference with a single multi-view pass; HiSfM (2026) verifies community-skeleton edges with a two-view disambiguator. Neither abstract reports an IMC25-style metric.",
+   "claim_type": "reported",
+   "category": "novelty",
+   "source_ids": [
+    "S318",
+    "S319"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S318",
+     "location": "abstract"
+    },
+    {
+     "source_id": "S319",
+     "location": "abstract"
+    }
+   ],
+   "impact": "low",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "RQ-09 candidates; MVDG inherits VGGT licence concerns (VGGT-1B non-commercial per the brief); HiSfM repository URL guessed from abstract returned HTTP 404 and licence is unverified.",
+   "uncertainty": "Abstract only; not found in searched sources: any evaluation on IMC25.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C316",
+   "statement": "Track-based disambiguation by local clustering on the visibility graph exists as prior work (Wilson and Snavely, ICCV 2013, with code on GitHub); a third-party summary notes it needs a dense enough visibility graph. Applicability to a FlexGlue + COLMAP incremental pipeline on IMC25 was not found in searched sources.",
+   "claim_type": "reported",
+   "category": "novelty",
+   "source_ids": [
+    "S320"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S320",
+     "location": "search-result snippet of CVF page and project page"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Gap G-03 partially filled.",
+   "uncertainty": "Paper not read; Semantic Scholar searches failed so forward-citation check was not done.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C317",
+   "statement": "Candidate explanation by elimination for the hidden -4.81: after the train expectation (about -0.5) and the tested alternatives (seed variance, time-out, contention) are accounted for, a residual of about -4.3 points is unexplained and most plausibly reflects a hidden-folder failure mode of the 10k swaps (few folders amplify it: SE of a mean delta about 1.2-1.7 for 6-12 folders).",
+   "claim_type": "hypothesis",
+   "category": "limitation",
+   "source_ids": [
+    "S300",
+    "S302",
+    "S303",
+    "S304"
+   ],
+   "evidence_locations": [],
+   "impact": "high",
+   "verification_status": "unverified",
+   "polarity": "negative",
+   "applicability": "Drives hidden-robustness requirements.",
+   "uncertainty": "Hidden logs not visible; hidden folder count unknown; Gaussian assumption crude. Test: M14 hidden score (pending) and an isolation pilot (upgrade enabled, replacement blocked) expected to score within +/-0.5 of 68.04 if contention is irrelevant.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C318",
+   "statement": "A summary of IMC25 top solutions reports that COLMAP parameter tuning found settings that helped some scenes but none that helped all scenes consistently, and that local gains did not carry to the leaderboard.",
+   "claim_type": "reported",
+   "category": "limitation",
+   "source_ids": [
+    "S321"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S321",
+     "location": "section on COLMAP parameters (Japanese blog, via summarising fetch tool)"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "negative",
+   "applicability": "Independent anecdotal support that train gains may not transfer.",
+   "uncertainty": "Second-hand blog, translated by a tool; not checked against the original write-up.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C319",
+   "statement": "A summary of IMC25 top solutions reports that the 4th-place team's same-scene classifier (99% validation accuracy) removed too many pairs on the public test set and lowered the score; teams preferred loose, recall-oriented settings.",
+   "claim_type": "reported",
+   "category": "limitation",
+   "source_ids": [
+    "S321"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S321",
+     "location": "classifier and over-filtering sections (Japanese blog, via summarising fetch tool)"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "unverified",
+   "polarity": "negative",
+   "applicability": "Negative result for learned pair classifiers as filters (RQ-09); consistent with our drop-wrong arm -1.19.",
+   "uncertainty": "Second-hand blog; original Kaggle write-up not read.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C320",
+   "statement": "The same summary reports that global DINOv2 features struggled with visually similar scenes while local-feature scoring (10th place, KeyNet-AdaLAM inlier counts) separated them.",
+   "claim_type": "reported",
+   "category": "method",
+   "source_ids": [
+    "S321"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S321",
+     "location": "look-alike scenes section (Japanese blog, via summarising fetch tool)"
+    }
+   ],
+   "impact": "low",
+   "verification_status": "unverified",
+   "polarity": "neutral",
+   "applicability": "Relevant to retrieval/clustering design for look-alike scenes.",
+   "uncertainty": "Second-hand; applicability to FlexGlue-GeM retrieval untested.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C321",
+   "statement": "Base cheap-pass mapper wall times in run_v2 versus M8 do not show a general slowdown: most folders were faster (vineyard 629 vs 723 s, sacre 739 vs 853, brandenburg 613 vs 712, piazza 655 vs 718), stpeters +9%, amy slower (partial at its 1,100 s cap vs 838 s); unreplaced PT folders reproduce M8 scores exactly.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S301",
+    "S305",
+    "S302",
+    "S304"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S301",
+     "location": "folders.*.stats.t_map / t_total"
+    },
+    {
+     "source_id": "S305",
+     "location": "folders.*.stats.t_map"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "neutral",
+   "applicability": "Contention from concurrent upgrade work is not supported as a general cause on train.",
+   "uncertainty": "amy alone was slower; mapper times vary with seed; hidden hardware load unknown.",
+   "recorded_by": "gap-investigator",
+   "recorded_at": "2026-12-06"
+  }
+ ]
+}

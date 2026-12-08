@@ -1,0 +1,34 @@
+# Credentials: never commit (Kaggle API token and the like)
+KGAT_*
+kaggle.json
+.env
+*.pem
+*.key
+
+# Competition data: private to the team under the competition rules (rule 4b)
+data/
+
+# Local environments, caches and build output (Kaggle run outputs, kernels, caches; about 5 GB)
+.venv/
+build/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Course material and internal working notes (kept local)
+CampusVision_Computer_Vision_Project_Brief.pdf
+Instructions.txt
+HANDOVER.md
+PLAN_rev2_backup.md
+PLAN_rev3_backup.md
+PLAN_review_GPT-6.md
+
+# Report: only the compiled PDF goes in the repo (LaTeX sources stay local)
+report/*
+!report/*.pdf
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

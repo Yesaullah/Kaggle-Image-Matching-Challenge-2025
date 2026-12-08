@@ -1,0 +1,1067 @@
+{
+  "sources": [
+    {
+      "id": "S700",
+      "type": "repository",
+      "title": "notebooks/m14_quick.py (quick-save branch) and imc/m8.py is_rerun",
+      "retrieved_at": "2026-12-06",
+      "accessed_via": "Grep",
+      "access_level": "repository_files",
+      "primary": true,
+      "identifiers": {
+        "path": "notebooks/m14_quick.py"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C100",
+      "statement": "FlexGlue paper Table 5 (IMC2025 hidden set on Kaggle): FlexGlue matching only (no filter) 61.74 private / 60.86 public / 61.23 ongoing; with FlexGlue visual-disambiguation filter 66.04 / 65.18 / 65.65; FlexGlue 10k keypoints with filter 74.62 / 73.78 / 74.07. The 4k-with-filter row is the paper's setting matching our approach family; the 10k row is the 74.07 figure.",
+      "claim_type": "reported",
+      "category": "performance",
+      "source_ids": [
+        "S100"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S100",
+          "location": "Table 5 (Sec. 6.1 / 'SfM with distractors')",
+          "quote": "Ours (10k) Ours 74.62 73.78 74.07"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC2025 private/public and IMC2025-ongoing hidden sets (Kaggle)",
+        "metric": "competition score (mean harmonic mean of mAA and clustering)",
+        "setting": "DaD keypoints, FlexGlue matcher, 4096 vs 10k keypoints; exact mapper, pair selection, thresholds and resolution for the IMC runs not stated in the text retrieved",
+        "hardware": "Kaggle (specific GPU not reported in retrieved text)",
+        "baseline": "Top leaderboard 56.00/52.64/65.56; LoMa-B 57.01/53.34/55.67",
+        "value": "4k+filter ongoing 65.65; 10k+filter ongoing 74.07"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "positive",
+      "applicability": "Our 4k-class run scores 68.04 (above their 65.65 at 4k) but our 10k run scored 63.23 hidden, so the paper's +8.4 point 10k gain (65.65 to 74.07) is not reproduced by us. Implies an unreported difference in the 10k pipeline.",
+      "uncertainty": "The paper's text states 'without extensive tuning' but gives no pipeline description for IMC; we could not search the project repo (github MCP failed). [evidence-verifier 2026-12-06] Re-read arXiv 2610.32976v1 text (search '74.62', '10k'): Table 5 rows match exactly: Top leaderboard 56.00/52.64/65.56; LoMa-B 57.01/53.34/55.67; Ours 61.74/60.86/61.23; Ours+filter 66.04/65.18/65.65; Ours (10k)+filter 74.62/73.78/74.07; text 'FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning'. Paper numbers this section 6.1 in HTML, Sec. 4.5 in paper numbering (cosmetic). Detector for 10k row is not stated in the table (4096 DaD stated only for the 4k sentence).",
+      "recorded_by": "literature-researcher",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Re-read arXiv 2610.32976v1 text (search '74.62', '10k'): Table 5 rows match exactly: Top leaderboard 56.00/52.64/65.56; LoMa-B 57.01/53.34/55.67; Ours 61.74/60.86/61.23; Ours+filter 66.04/65.18/65.65; Ours (10k)+filter 74.62/73.78/74.07; text 'FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning'. Paper numbers this section 6.1 in HTML, Sec. 4.5 in paper numbering (cosmetic). Detector for 10k row is not stated in the table (4096 DaD stated only for the 4k sentence)."
+    },
+    {
+      "id": "C101",
+      "statement": "The FlexGlue paper text retrieved contains no description of the IMC2025 mapper, pair-selection method, resolution handling or post-processing. Searches for 'mapper' returned 0 passages; 'COLMAP' appears only for the ETH3D protocol (COLMAP via hloc with default settings, exhaustive pairs, 3 seeds, covisibility threshold 0.9) and a 'covisibility threshold 0.9' note for ETH3D in the detector ablation.",
+      "claim_type": "observed",
+      "category": "method",
+      "source_ids": [
+        "S100"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S100",
+          "location": "Appendix B.2 and E.2 (arXiv HTML v1, search 'mapper' = 0 hits, 'COLMAP' = 3 hits)",
+          "quote": "On ETH3D, we average the pose AUC over three COLMAP seeds and reject pairs with the covisibility threshold 0.9."
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "RQ-02: the exact 74.07 recipe is not recoverable from the paper text; the official repo (cvg/flexglue) or the leaderboard author's public notebook would have to be inspected (not accessible in this session).",
+      "uncertainty": "Only the arXiv HTML text was searched by keyword; a figure caption or supplementary PDF could contain details. [evidence-verifier 2026-12-06] Re-search of 2610.32976v1: 'mapper' returns 0 passages; ETH3D COLMAP protocol sentence exists. Negative finding holds for the arXiv HTML text only (supplement not checked).",
+      "recorded_by": "literature-researcher",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Re-search of 2610.32976v1: 'mapper' returns 0 passages; ETH3D COLMAP protocol sentence exists. Negative finding holds for the arXiv HTML text only (supplement not checked)."
+    },
+    {
+      "id": "C103",
+      "statement": "Keystone (training-free refinement: repeated triangulation and BA with local matches, then global BA with soft-l1) improves COLMAP and GLOMAP outputs. On ETH3D COLMAP AUC@1 goes 54.3 to 72.8 (abs recall 5 cm 89.0 to 90.4). On IMC2021 (internet photos, per-image cameras) gains are small: 5-image bags AUC@3 43.3 to 45.6; 10 images 54.9 to 56.8; 25 images 64.7 to 65.8.",
+      "claim_type": "reported",
+      "category": "performance",
+      "source_ids": [
+        "S101"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S101",
+          "location": "Table 1 (COLMAP and '+ Keystone' rows)",
+          "quote": "Keystone is again the most accurate on small bags, though its margin over COLMAP shrinks as the bags grow"
+        }
+      ],
+      "performance_context": {
+        "dataset": "ETH3D; IMC2021 bags of 5/10/25 images",
+        "metric": "relative pose AUC (@1/3/5 deg ETH3D; @3/5/10 deg IMC2021) and abs recall after Sim(3) alignment",
+        "setting": "LoMa-B matches, 4096 keypoints, top-60 MegaLoc neighbours for large sets; simple pinhole per-image cameras on IMC2021; R=5 rounds x 5 inner loops",
+        "hardware": "feed-forward, matching and retrieval on A100; refinement on 8-thread CPU, 64 GB",
+        "baseline": "COLMAP; GLOMAP",
+        "value": "ETH3D AUC@1 +18.5; IMC2021 AUC@3 +1.1 to +2.3"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "positive",
+      "applicability": "Track-level re-triangulation plus BA is the closest published analogue to improving poses of already registered images; gains on internet-photo data (our IMC-like case) are modest, so +13.3 train points is unlikely to be recovered by it alone. Metrics are relative-pose AUC, not IMC25 camera-centre mAA: not directly comparable.",
+      "uncertainty": "No IMC2025 evaluation; code not announced on project page; matcher differs from ours. [evidence-verifier 2026-12-06] Keystone 2611.39121v1 Table 1 re-read: COLMAP 89.0 abs5cm, AUC@1 54.3 -> +Keystone 90.4 / 72.8; IMC2021 AUC@3 5-img 43.3->45.6, 10-img 54.9->56.8, 25-img 64.7->65.8. Setting confirmed in Sec. 7: LoMa-B, 4096 kp, top-60 neighbours for large, simple pinhole per-image camera on IMC2021, R=5 x 5 inner loops, soft-l1 BA, A100 + 8-thread CPU 64 GB. Quote verbatim (Sec. 9.1).",
+      "recorded_by": "literature-researcher",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Keystone 2611.39121v1 Table 1 re-read: COLMAP 89.0 abs5cm, AUC@1 54.3 -> +Keystone 90.4 / 72.8; IMC2021 AUC@3 5-img 43.3->45.6, 10-img 54.9->56.8, 25-img 64.7->65.8. Setting confirmed in Sec. 7: LoMa-B, 4096 kp, top-60 neighbours for large, simple pinhole per-image camera on IMC2021, R=5 x 5 inner loops, soft-l1 BA, A100 + 8-thread CPU 64 GB. Quote verbatim (Sec. 9.1)."
+    },
+    {
+      "id": "C104",
+      "statement": "GLOMAP is less accurate than COLMAP in the Keystone comparison on ETH3D and on IMC2021 low-overlap/sparse bags: ETH3D abs recall 5 cm 75.1 vs COLMAP 89.0, AUC@1 46.8 vs 54.3; IMC2021 25-image AUC@3 63.3 vs 64.7. Aside, on SMERF and video sequences GLOMAP is also lower (e.g. Aachen 0.5 m 65.6 vs 80.3).",
+      "claim_type": "reported",
+      "category": "performance",
+      "source_ids": [
+        "S101"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S101",
+          "location": "Table 1 and Table 3 (COLMAP vs GLOMAP rows)",
+          "quote": "COLMAP 89.0 91.5 92.0 54.3 ... GLOMAP 75.1 77.4 78.6 46.8"
+        }
+      ],
+      "performance_context": {
+        "dataset": "ETH3D, IMC2021, Aachen sequences",
+        "metric": "abs recall (5/10/25 cm) and relative pose AUC",
+        "setting": "same matches for both mappers, Keystone paper protocol",
+        "hardware": "not reported for mappers",
+        "baseline": "COLMAP incremental",
+        "value": "GLOMAP below COLMAP on every unordered-collection column except IMC2021 bag-5/10 AUC@3 (44.5 vs 43.3; 57.0 vs 54.9)"
+      },
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "negative",
+      "applicability": "Evidence that swapping to a GLOMAP/global mapper is unlikely to improve pose accuracy; consistent with IMC2025 winner's GLOMAP experience reported in the project docs (not re-verified here).",
+      "uncertainty": "COLMAP/GLOMAP versions not stated in retrieved passages; Table 1 column parsing assumes the standard order of the table header. [evidence-verifier 2026-12-06] OVERREACH in framing, numbers exact. Verified: ETH3D abs 5 cm GLOMAP 75.1 vs COLMAP 89.0; AUC@1 46.8 vs 54.3; IMC2021 25-img AUC@3 63.3 vs 64.7; Aachen seq 0.5 m 65.6 vs 80.3 (Table 3). But (1) GLOMAP is BETTER than COLMAP at ALL three thresholds of both IMC2021 5- and 10-image bags (e.g. bag-5 @5 56.4 vs 55.3, bag-10 @10 79.4 vs 77.8), not just the @3 columns listed; the headline 'less accurate on IMC2021 low-overlap/sparse bags' is wrong for small bags (only the 25-img bag and SMERF/ETH3D favour COLMAP); (2) ETH3D SLAM abs recall GLOMAP marginally higher (50.9/59.2/61.6 vs 50.7/58.2/60.2) and Aachen DB (Table 4) GLOMAP 56.4 vs COLMAP 29.0, both omitted. Effect: weakens 'a global mapper will not help' - evidence says global mapper is competitive on small internet-photo sets and worse on larger/ETH3D/SMERF; it does not rule out a cheap CPU global-mapper arm. Matches used are LoMa-B for both mappers.",
+      "recorded_by": "literature-researcher",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "OVERREACH in framing, numbers exact. Verified: ETH3D abs 5 cm GLOMAP 75.1 vs COLMAP 89.0; AUC@1 46.8 vs 54.3; IMC2021 25-img AUC@3 63.3 vs 64.7; Aachen seq 0.5 m 65.6 vs 80.3 (Table 3). But (1) GLOMAP is BETTER than COLMAP at ALL three thresholds of both IMC2021 5- and 10-image bags (e.g. bag-5 @5 56.4 vs 55.3, bag-10 @10 79.4 vs 77.8), not just the @3 columns listed; the headline 'less accurate on IMC2021 low-overlap/sparse bags' is wrong for small bags (only the 25-img bag and SMERF/ETH3D favour COLMAP); (2) ETH3D SLAM abs recall GLOMAP marginally higher (50.9/59.2/61.6 vs 50.7/58.2/60.2) and Aachen DB (Table 4) GLOMAP 56.4 vs COLMAP 29.0, both omitted. Effect: weakens 'a global mapper will not help' - evidence says global mapper is competitive on small internet-photo sets and worse on larger/ETH3D/SMERF; it does not rule out a cheap CPU global-mapper arm. Matches used are LoMa-B for both mappers."
+    },
+    {
+      "id": "C106",
+      "statement": "Keystone refines poses from any feed-forward network and brings them to nearly COLMAP accuracy: across seven FF networks (incl. DA3, MapAnything) the spread in AUC@3 shrinks from 44 to 11 points after refinement; 'the initialization matters far less than its refinement'. Wrong pose estimates cannot be repaired (GLOMAP/DGSfM errors on Rotunda remained).",
+      "claim_type": "reported",
+      "category": "performance",
+      "source_ids": [
+        "S101"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S101",
+          "location": "Sec. 4.1 Evaluation (Unordered collections; Fig. 1)",
+          "quote": "Across the seven FF networks, the spread in AUC@3 shrinks from 44 to 11 points after refinement."
+        }
+      ],
+      "performance_context": {
+        "dataset": "ETH3D, IMC2021, SMERF",
+        "metric": "relative pose AUC@3",
+        "setting": "FF init (Pi3X, VGGT variants, DA3, MapAnything etc.) then Keystone refinement with LoMa-B matches",
+        "hardware": "A100 for inference; CPU for refinement",
+        "baseline": "same FF networks without refinement",
+        "value": "spread 44 to 11 points"
+      },
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "neutral",
+      "applicability": "A feed-forward initialiser has limited standalone value once a feature-based refinement is run; a rescuer role (initial poses for images COLMAP failed to register) is the plausible use. Pi3X weights are excluded by user decision; DA3/MapAnything-Apache are the permissive options.",
+      "uncertainty": "Rescuer scenario (images unregistered by COLMAP in multi-scene folders with distractors) not tested in the paper. [evidence-verifier 2026-12-06] Quote verbatim in Sec. 9.1 (Evaluation): 'Across the seven FF networks, the spread in AUC@3 shrinks from 44 to 11 points after refinement' and 'the initialization matters far less than its refinement'; 'Wrong pose estimates cannot be repaired: on Rotunda, some cameras of DGSfM and GLOMAP remain inaccurate' verified. 'DA3, MapAnything' named in the four extra networks (Fig. 1). Not confirmed: which datasets Fig. 1 aggregates (figure not readable via text search), so performance_context.dataset is unconfirmed. Note refined cameras 'reach nearly the same accuracy' as SfM-initialised ones; paper does not say nearly COLMAP-accurate on all sets (Aachen: COLMAP still most precise at tight thresholds).",
+      "recorded_by": "literature-researcher",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Quote verbatim in Sec. 9.1 (Evaluation): 'Across the seven FF networks, the spread in AUC@3 shrinks from 44 to 11 points after refinement' and 'the initialization matters far less than its refinement'; 'Wrong pose estimates cannot be repaired: on Rotunda, some cameras of DGSfM and GLOMAP remain inaccurate' verified. 'DA3, MapAnything' named in the four extra networks (Fig. 1). Not confirmed: which datasets Fig. 1 aggregates (figure not readable via text search), so performance_context.dataset is unconfirmed. Note refined cameras 'reach nearly the same accuracy' as SfM-initialised ones; paper does not say nearly COLMAP-accurate on all sets (Aachen: COLMAP still most precise at tight thresholds)."
+    },
+    {
+      "id": "C108",
+      "statement": "Licences: DA3-BASE (0.12B params) is Apache-2.0 per its Hugging Face card; the card does not state licences of other DA3 variants. MapAnything-Apache (~1B params) is Apache-2.0. VGGT-1B-Commercial is under the vggt-aup-license: 'licensed for commercial use, with the exception of military applications', gated behind a Hugging Face login and agreement; full licence text not read.",
+      "claim_type": "observed",
+      "category": "licensing",
+      "source_ids": [
+        "S103",
+        "S104",
+        "S105"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S103",
+          "location": "model card header and description table",
+          "quote": "License: apache-2.0"
+        },
+        {
+          "source_id": "S104",
+          "location": "model card",
+          "quote": "the Apache 2.0 variant of the model"
+        },
+        {
+          "source_id": "S105",
+          "location": "model card",
+          "quote": "licensed for commercial use, with the exception of military applications"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "DA3-BASE and MapAnything-Apache are clean for the user's non-commercial-exclusion rule; VGGT-1B-Commercial is gated and needs review of its AUP before packaging as an offline Kaggle dataset (redistribution terms unverified).",
+      "uncertainty": "DA3 larger variants (LARGE/GIANT) licences unchecked; DA3 code licence not checked; DINO backbone licence not checked. [evidence-verifier 2026-12-06] WebFetch of the three HF pages (summarised by fetch model): DA3-BASE header 'License: apache-2.0', table License Apache 2.0, Parameters 0.12B, no other variant licences stated; map-anything-apache 'This is the Apache 2.0 variant of the model', size 1B params; VGGT-1B-Commercial licence vggt-aup-license, commercial use with the exception of military applications, gated login/agreement; full licence text not shown. Access is via a summariser, not raw HTML.",
+      "recorded_by": "literature-researcher",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "WebFetch of the three HF pages (summarised by fetch model): DA3-BASE header 'License: apache-2.0', table License Apache 2.0, Parameters 0.12B, no other variant licences stated; map-anything-apache 'This is the Apache 2.0 variant of the model', size 1B params; VGGT-1B-Commercial licence vggt-aup-license, commercial use with the exception of military applications, gated login/agreement; full licence text not shown. Access is via a summariser, not raw HTML."
+    },
+    {
+      "id": "C203",
+      "statement": "FlexGlue paper Table 5 (IMC2025 hidden Kaggle sets): top 2025 leaderboard entry 56.00 / 52.64 / 65.56 (private/public/ongoing); FlexGlue 4k, no filter 61.74/60.86/61.23; FlexGlue 4k + own covisibility filter 66.04/65.18/65.65; FlexGlue 10k + filter 74.62/73.78/74.07; LoMa-B 10k out-of-time. Text: 'Using 10k keypoints instead of 4k further improves'.",
+      "claim_type": "reported",
+      "category": "performance",
+      "source_ids": [
+        "S100"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S100",
+          "location": "Section 4.5, Table 5 (as relayed by fetch summarizer)"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC2025 Kaggle hidden test (private, public, 'ongoing' columns)",
+        "metric": "competition score (harmonic mean of mAA and clustering)",
+        "setting": "4096 vs 10k keypoints, with/without FlexGlue covisibility filter; detector for the 10k row not stated in the table",
+        "hardware": "not reported for Kaggle runs (4090 for runtime tests)",
+        "baseline": "Top 2025 leaderboard entry, ongoing 65.56",
+        "value": "10k+filter ongoing 74.07 vs 4k+filter 65.65 (+8.4)"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "positive",
+      "applicability": "Our DaD 4k 68.04 is ~2.4 above the paper's 65.65 ongoing (different date/ongoing set snapshot, not directly comparable). Paper 10k gain contradicts our own DaD 10k result (+1.48 train, 63.23 hidden). The paper does not say which detector or mapper the 10k row used, so the discrepancy may be detector (SuperPoint NC excluded for us), mapper, timeouts, or leaderboard snapshot.",
+      "uncertainty": "Numbers read through a summarizing model on arXiv HTML; the table should be read directly. Not directly comparable with our leaderboard numbers. [evidence-verifier 2026-12-06] Source ID S207 is not defined in evidence.json (dangling); source_ids and evidence_locations repointed to S100 (same arXiv paper). Table 5 read directly via search_paper_text of 2610.32976v1: every number matches; 'Using 10k keypoints instead of 4k further improves, but makes LoMa timeout on Kaggle (OOT)' verbatim; LoMa-B (10k) = OOT. Detector for the 10k row not stated: confirmed. Hardware 4090 for runtime tests not re-checked.",
+      "comparability_note": "ongoing column of paper is snapshot of the then-current ongoing test, not same date as our 68.04",
+      "recorded_by": "implementation-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Source ID S207 is not defined in evidence.json (dangling); source_ids and evidence_locations repointed to S100 (same arXiv paper). Table 5 read directly via search_paper_text of 2610.32976v1: every number matches; 'Using 10k keypoints instead of 4k further improves, but makes LoMa timeout on Kaggle (OOT)' verbatim; LoMa-B (10k) = OOT. Detector for the 10k row not stated: confirmed. Hardware 4090 for runtime tests not re-checked."
+    },
+    {
+      "id": "C206",
+      "statement": "COLMAP 4.0.0 integrated GLOMAP as the 'global' mapper (global_mapper command, automatic_reconstructor --mapper GLOBAL) with Python bindings; 4.1.0 added rotation-averaging options and keep_max_num_tracks; 4.2.0 added multi-component output (GlobalMapper.multiple_models default true, min_model_size) exposed in pycolmap, plus hierarchical_mapping bindings and match-count weighting for rotation averaging; 4.2.1 restored legacy BA behaviour fixing a 4.2.0 regression. The global mapper estimates intrinsics through view-graph calibration.",
+      "claim_type": "reported",
+      "category": "implementation",
+      "source_ids": [
+        "S204",
+        "S203"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S204",
+          "location": "entries 4.0.0, 4.1.0, 4.2.0, 4.2.1"
+        },
+        {
+          "source_id": "S203",
+          "location": "4.2.0 and 4.2.1 release notes"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "positive",
+      "applicability": "We already run pycolmap 4.2.1, so the global mapper (with multiple models) is available in the same wheel; exact Python call name (global_mapping) not confirmed from docs.",
+      "uncertainty": "Python function name and signature unverified (changelog says 'global mapping bindings'). Speed/accuracy on IMC look-alike scenes is unknown; global mappers are sensitive to wrong relative rotations from look-alikes. [evidence-verifier 2026-12-06] COLMAP changelog (first 100k chars, via fetch summariser) confirms: 4.0.0 (2026-03-14) GLOMAP integrated, global_mapper and automatic_reconstructor --mapper GLOBAL; 4.1.0 rotation-averaging options and GlobalMapper.keep_max_num_tracks; 4.2.0 multi-component support in global mapper with min_model_size (breaking), pycolmap hierarchical_mapping bindings, match-count weighting; 4.2.1 restores legacy BA behaviour fixing 4.2.0 regression. NOT confirmed: 'multiple_models default true', 'exposed in pycolmap' for multi-component, 'Python bindings' under 4.0.0, 'estimates intrinsics through view-graph calibration'. Local pycolmap 4.2.1 has no pycolmap.GlobalMapperOptions attributes containing 'model' (global_mapping takes GlobalPipelineOptions; nested options not enumerated).",
+      "recorded_by": "implementation-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "COLMAP changelog (first 100k chars, via fetch summariser) confirms: 4.0.0 (2026-03-14) GLOMAP integrated, global_mapper and automatic_reconstructor --mapper GLOBAL; 4.1.0 rotation-averaging options and GlobalMapper.keep_max_num_tracks; 4.2.0 multi-component support in global mapper with min_model_size (breaking), pycolmap hierarchical_mapping bindings, match-count weighting; 4.2.1 restores legacy BA behaviour fixing 4.2.0 regression. NOT confirmed: 'multiple_models default true', 'exposed in pycolmap' for multi-component, 'Python bindings' under 4.0.0, 'estimates intrinsics through view-graph calibration'. Local pycolmap 4.2.1 has no pycolmap.GlobalMapperOptions attributes containing 'model' (global_mapping takes GlobalPipelineOptions; nested options not enumerated)."
+    },
+    {
+      "id": "C208",
+      "statement": "IMC2025 top-team summary (Japanese roundup): 1st MASt3R (semi-dense) with MASt3R-ASMK retrieval, no crops; 2nd SuperPoint with GIM-trained LightGlue to filter pairs, then ALIKED+LightGlue and SIFT, crops; 3rd five variants per image (4 quadrants + half-res full) giving 25 matching combos plus 90-degree rotated retries for failed pairs; 4th same-scene binary classifier plus NetVLAD; 5th MASt3R-ASMK; 6th exhaustive pairs ALIKED+LightGlue; 8th GIM-LightGlue+SuperPoint; 10th KeyNet-AdaLAM pair scoring with adaptive top-k. Nearly all used COLMAP, most with multiple-reconstruction output directly, and the article's author found no COLMAP parameter setting that helped consistently.",
+      "claim_type": "reported",
+      "category": "method",
+      "source_ids": [
+        "S208",
+        "S209"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S208",
+          "location": "team-by-team section and cross-team notes"
+        },
+        {
+          "source_id": "S209",
+          "location": "matchers, rotation, crops slides"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "unverifiable",
+      "polarity": "neutral",
+      "applicability": "Pair selection was named decisive. MASt3R-based pieces (1st, 5th) are excluded for NC; crops/rotation/multi-resolution with LightGlue-family matchers are licence-compatible (with ALIKED/DISK, not SuperPoint). No ablation numbers found in either secondary source.",
+      "uncertainty": "Secondary sources, summarised by a fetch model; original Kaggle writeups not accessible (Kaggle pages return only titles to WebFetch). [evidence-verifier 2026-12-06] Secondary blog only; primary Kaggle writeups unreachable. The Zenn article (S208) was re-fetched: it supports 1st MASt3R + ASMK retrieval, 2nd exhaustive pairs filtered by inlier counts with SuperPoint+GIM-LightGlue, 3rd 4 quadrants + half-res full image (5 variants, 25 matching combos), 4th binary same-scene classifier + NetVLAD, 5th MASt3R-ASMK retrieval, 6th exhaustive pairs, 8th GIM-LightGlue+SuperPoint, 10th KeyNet-AdaLAM pair scoring with dynamic top-k, most teams used COLMAP multi-model output directly, author found no consistently helpful COLMAP parameter. NOT supported by S208: 2nd-place ALIKED+LightGlue/SIFT/crops, 3rd-place 90-degree rotated retries (article says rotation handling is not described for any team), 4th-place matcher (article cites RDD). S209 not re-read. Treat as ecosystem signal only.",
+      "recorded_by": "implementation-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Secondary blog only; primary Kaggle writeups unreachable. The Zenn article (S208) was re-fetched: it supports 1st MASt3R + ASMK retrieval, 2nd exhaustive pairs filtered by inlier counts with SuperPoint+GIM-LightGlue, 3rd 4 quadrants + half-res full image (5 variants, 25 matching combos), 4th binary same-scene classifier + NetVLAD, 5th MASt3R-ASMK retrieval, 6th exhaustive pairs, 8th GIM-LightGlue+SuperPoint, 10th KeyNet-AdaLAM pair scoring with dynamic top-k, most teams used COLMAP multi-model output directly, author found no consistently helpful COLMAP parameter. NOT supported by S208: 2nd-place ALIKED+LightGlue/SIFT/crops, 3rd-place 90-degree rotated retries (article says rotation handling is not described for any team), 4th-place matcher (article cites RDD). S209 not re-read. Treat as ecosystem signal only."
+    },
+    {
+      "id": "C214",
+      "statement": "Kaggle-hosted sources (competition discussion pages for the ongoing and original IMC2025 competitions, 2nd place writeup, 10th place writeup, recap blog) could not be read: WebFetch returned only the page title. The 2nd-place writeup content (SuperPoint-GIM at 1280 px as pair filter, >=30 matches; ALIKED+LightGlue and SIFT; crops with ALIKED/SuperPoint+LightGlue; RANSAC, >=150 matches kept; COLMAP default parameters) is known only through a search-result snippet; the same snippet notes a conflict with the Kaggle recap which says it was powered by RDD.",
+      "claim_type": "observed",
+      "category": "limitation",
+      "source_ids": [
+        "S216"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S216",
+          "location": "search result snippets for kaggle.com/c/image-matching-challenge-2025/discussion/583683 and recap blog"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "unverifiable",
+      "polarity": "negative",
+      "applicability": "RQ-01 (what 77-point ongoing entries do) is unanswered from public web: no ongoing-competition discussion or notebook was retrievable.",
+      "uncertainty": "Kaggle MCP and authenticated pages unavailable to this agent; lead may be able to read the discussion tab from a logged-in session. [evidence-verifier 2026-12-06] Not reachable: Kaggle pages return only a title; claim rests on search snippets (metadata_only). Honest self-description of an access failure; no primary source to audit.",
+      "recorded_by": "implementation-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Not reachable: Kaggle pages return only a title; claim rests on search snippets (metadata_only). Honest self-description of an access failure; no primary source to audit."
+    },
+    {
+      "id": "C300",
+      "statement": "m11_run v2 (train save run) took 19,077 s total (match 7,004 s, upgrade 1,426 s, map 10,306 s) against cheap_end 26,100 s and map_end 28,200 s; 9 folders were admitted for 10k remap, 8 replaced (vineyard kept 4k), and 4 PhotoTourism folders were skipped_time.",
+      "claim_type": "observed",
+      "category": "implementation",
+      "source_ids": [
+        "S301"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S301",
+          "location": "run_report.json phases, deadline, upgrade.folders[*].decision, total_s"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent file read; numbers recomputable from the cited JSON",
+      "polarity": "neutral",
+      "applicability": "Train save run; hidden rerun logs are not visible to the team.",
+      "uncertainty": "Low for the train run; says nothing about hidden folder sizes. [evidence-verifier 2026-12-06] run_report.json: phases match 7004.22, upgrade 1426.4, map 10306.15 s; total_s 19076.76; deadline cheap_end 26100, map_end 28200; upgrade.folders: 9 admitted, 8 replaced (vineyard registered 163->162, kept), 4 PT folders skipped_time.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "run_report.json: phases match 7004.22, upgrade 1426.4, map 10306.15 s; total_s 19076.76; deadline cheap_end 26100, map_end 28200; upgrade.folders: 9 admitted, 8 replaced (vineyard registered 163->162, kept), 4 PT folders skipped_time."
+    },
+    {
+      "id": "C302",
+      "statement": "Per-folder train deltas of m11_run v2 versus M8: stairs +18.81, amy +9.99, lizard +1.10, heritage -0.88, ETs -7.41, church -1.05, haiper -0.23, dioscuri -0.13, vineyard (not replaced) -1.08; sum +19.1 over 13 folders equals +1.47, matching the reported +1.48.",
+      "claim_type": "observed",
+      "category": "performance",
+      "source_ids": [
+        "S302",
+        "S304"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S302",
+          "location": "scores.csv rows"
+        },
+        {
+          "source_id": "S304",
+          "location": "audit.md main table, score column"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train, 13 folders (1,945 images)",
+        "metric": "official IMC25 per-folder score, percent",
+        "setting": "offline scoring of save run; single run each",
+        "hardware": "Kaggle T4 (save run)",
+        "baseline": "M8 offline run, mean 73.74",
+        "value": "mean 75.22 vs 73.74 (+1.48)"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent file read; arithmetic recomputed from two files",
+      "polarity": "neutral",
+      "applicability": "Train only.",
+      "uncertainty": "Single draw per folder; vineyard -1.08 shows base noise on an unreplaced folder. [evidence-verifier 2026-12-06] Recomputed from scores.csv vs audit.md main table: stairs +18.81, amy +9.99, lizard +1.10, heritage -0.88, ETs -7.41, church -1.05, haiper -0.23, dioscuri -0.13, vineyard -1.08 (sum +19.12); the 4 skipped PT folders add +0.10 (piazza 87.50 vs 87.40, others 0.00): +19.22/13 = +1.48, matches reported mean 75.22 vs 73.74.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Recomputed from scores.csv vs audit.md main table: stairs +18.81, amy +9.99, lizard +1.10, heritage -0.88, ETs -7.41, church -1.05, haiper -0.23, dioscuri -0.13, vineyard -1.08 (sum +19.12); the 4 skipped PT folders add +0.10 (piazza 87.50 vs 87.40, others 0.00): +19.22/13 = +1.48, matches reported mean 75.22 vs 73.74."
+    },
+    {
+      "id": "C303",
+      "statement": "Four of the eight replaced folders were equal-count swaps (ETs 19=19, haiper 54=54, church 76=76, dioscuri 138=138) with a combined train cost of -8.82 points (-0.68 on the 13-folder mean), dominated by ETs -7.41.",
+      "claim_type": "observed",
+      "category": "limitation",
+      "source_ids": [
+        "S301",
+        "S302",
+        "S304"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S301",
+          "location": "upgrade.folders registered_before / registered_after"
+        },
+        {
+          "source_id": "S302",
+          "location": "scores.csv"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent file read; arithmetic recomputable",
+      "polarity": "negative",
+      "applicability": "Motivates the M14 strict-gain rule, but see C306.",
+      "uncertainty": "Single draw per folder. [evidence-verifier 2026-12-06] run_report.json registered_before/after: ETs 19/19, haiper 54/54, church 76/76, dioscuri 138/138 (equal-count, replaced); scores: -7.41, -0.23, -1.05, -0.13 = -8.82; /13 = -0.68.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "run_report.json registered_before/after: ETs 19/19, haiper 54/54, church 76/76, dioscuri 138/138 (equal-count, replaced); scores: -7.41, -0.23, -1.05, -0.13 = -8.82; /13 = -0.68."
+    },
+    {
+      "id": "C304",
+      "statement": "In the all-folder arms table (no time guard), 10k gives a guarded mean delta of -0.33 and raw median -0.28 versus a required +0.77; the score rule is FAIL. Mapper time is 7.28 s/image at 10k vs about 2.0 at 4k (max 14.08 s/image on amy_gardens).",
+      "claim_type": "observed",
+      "category": "performance",
+      "source_ids": [
+        "S303"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S303",
+          "location": "Decision table and Mapper time table",
+          "quote": "k10up+k10s1 | 13 / 13 | 73.54 | 73.20 | -0.33 | 0.77"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train, 13 folders",
+        "metric": "official per-folder score mean, percent",
+        "setting": "4k seeds s0-s2 vs 10k seeds k10up, k10s1, all folders mapped",
+        "hardware": "Kaggle (GPU match, CPU map arms)",
+        "baseline": "4k base seeds mean 73.54",
+        "value": "-0.33 guarded mean delta"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent file read",
+      "polarity": "negative",
+      "applicability": "Train; 10k was rejected on train before the hidden re-test.",
+      "uncertainty": "Two 10k seeds only; amy seeds disagree 46.99 vs 28.32. [evidence-verifier 2026-12-06] table.md Decision row: base mean 73.54, guarded mean 73.20, guarded delta -0.33, raw median -0.28, threshold 0.77, rule 'fail'; Mapper time table: 4k 2.01/1.96/2.01 s/image, 10k combined 7.28, max 14.08 (amy_gardens). Amy seeds 46.99 vs 28.32 confirmed.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "table.md Decision row: base mean 73.54, guarded mean 73.20, guarded delta -0.33, raw median -0.28, threshold 0.77, rule 'fail'; Mapper time table: 4k 2.01/1.96/2.01 s/image, 10k combined 7.28, max 14.08 (amy_gardens). Amy seeds 46.99 vs 28.32 confirmed."
+    },
+    {
+      "id": "C305",
+      "statement": "Admit-all expectation of 10k versus M8 on train is about -0.52 on the 13-folder mean (sum of per-folder deltas -6.81: arms 10k means minus M8 audit scores), versus the +1.48 actually seen in run_v2; the skipped PT folders (about -0.53 expected), a high stairs gain (+18.8 vs expected +8.3) and a high amy gain (+10.0 vs expected +0.8) account for about +2.0 of selection or luck.",
+      "claim_type": "estimate",
+      "category": "performance",
+      "source_ids": [
+        "S302",
+        "S303",
+        "S304"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S303",
+          "location": "arms table k10up and k10s1 columns"
+        },
+        {
+          "source_id": "S304",
+          "location": "audit.md score column"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train, 13 folders",
+        "metric": "mean of per-folder scores, percent",
+        "setting": "mean of two 10k seeds minus M8 audit value per folder",
+        "hardware": "not reported",
+        "baseline": "M8 train 73.74",
+        "value": "about -0.52"
+      },
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "audit_waiver_reason": "own arithmetic from two project files; needs a second reader",
+      "polarity": "negative",
+      "applicability": "Predicts what hidden should show if the train distribution applied; the hidden result was -4.81.",
+      "uncertainty": "Two 10k seeds, M8 is a single draw, amy's M8 value is above the 4k seed mean (31.67). Standard error not computed per folder. [evidence-verifier 2026-12-06] Estimate basis recomputed (mean of k10up,k10s1 minus M8 audit score per folder): sum -6.86, mean -0.53 (claimed -6.81/-0.52: rounding level); stairs expected +8.31, amy +0.80, 4 skipped PT -0.53 total; actual +1.48 minus -0.53 = ~+2.0. Basis accurate; it remains an estimate (selection/luck attribution untested).",
+      "basis": "per-folder arithmetic on arms means and M8 audit scores",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Estimate basis recomputed (mean of k10up,k10s1 minus M8 audit score per folder): sum -6.86, mean -0.53 (claimed -6.81/-0.52: rounding level); stairs expected +8.31, amy +0.80, 4 skipped PT -0.53 total; actual +1.48 minus -0.53 = ~+2.0. Basis accurate; it remains an estimate (selection/luck attribution untested)."
+    },
+    {
+      "id": "C307",
+      "statement": "runner.remap_one rejects a remap only when status is killed, mapper_error, stage_error or invalid (or no assignment); a partial (cancelled, models kept) remap proceeds to replace_folder, which checks only the registered count. So a partial remap can replace a folder.",
+      "claim_type": "observed",
+      "category": "implementation",
+      "source_ids": [
+        "S306",
+        "S307"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S306",
+          "location": "imc/runner.py line 508",
+          "quote": "if res.status in (\"killed\", \"mapper_error\", \"stage_error\", \"invalid\") or not asg:"
+        },
+        {
+          "source_id": "S307",
+          "location": "imc/safe_csv.py replace_folder lines 75-98"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent code read; whether it occurred on hidden is unobservable",
+      "polarity": "negative",
+      "applicability": "Hidden robustness: a risk only when a remap hits its cap.",
+      "uncertainty": "No train remap hit its cap (largest 10k t_map 2,091 s of 4,000 s); occurrence on hidden unknown. Whether the mapper returns status partial on cancellation was inferred from the base-pass amy entry in S301 (status partial, InterruptedError). [evidence-verifier 2026-12-06] imc/runner.py line 508 matches the quoted condition verbatim; imc/colmap_bridge.py defines status 'partial' (cancelled/kill with models rescued, lines 241-249, 337, 345), which is not in the reject list; safe_csv.replace_folder (lines 75-98) rejects on registered count (min_ratio/min_gain), plus dataset-consistency and file validation checks. 'checks only the registered count' is slightly too narrow but the conclusion (partial remap can replace a folder) holds.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "imc/runner.py line 508 matches the quoted condition verbatim; imc/colmap_bridge.py defines status 'partial' (cancelled/kill with models rescued, lines 241-249, 337, 345), which is not in the reject list; safe_csv.replace_folder (lines 75-98) rejects on registered count (min_ratio/min_gain), plus dataset-consistency and file validation checks. 'checks only the registered count' is slightly too narrow but the conclusion (partial remap can replace a folder) holds."
+    },
+    {
+      "id": "C311",
+      "statement": "M10 audit on 13 train folders (base 73.74), counterfactuals not additive: GT poses +13.33 (amy +59.5, ETs +35.1), oracle scene split +3.85 (vineyard +33.1, haiper +16.9), fill unregistered +3.69 (stairs +35.8), drop wrong members -1.19.",
+      "claim_type": "observed",
+      "category": "limitation",
+      "source_ids": [
+        "S304"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S304",
+          "location": "audit.md main table, mean row"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train, 13 folders",
+        "metric": "official per-folder score mean, percent",
+        "setting": "counterfactual replacement of poses/labels using GT",
+        "hardware": "Kaggle CPU/GPU",
+        "baseline": "M8 73.74",
+        "value": "+13.33 / +3.85 / +3.69 / -1.19"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent file read",
+      "polarity": "neutral",
+      "applicability": "Upper bounds, not achievable gains.",
+      "uncertainty": "Oracle numbers depend on train filenames and GT leakage for split. [evidence-verifier 2026-12-06] audit.md mean row: drop wrong -1.19, oracle split +3.85, GT poses +13.33, fill unregistered +3.69; amy +59.5, ETs +35.1, vineyard +33.1, haiper +16.9, stairs +35.8 all match.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "audit.md mean row: drop wrong -1.19, oracle split +3.85, GT poses +13.33, fill unregistered +3.69; amy +59.5, ETs +35.1, vineyard +33.1, haiper +16.9, stairs +35.8 all match."
+    },
+    {
+      "id": "C312",
+      "statement": "After the rejected calibration, 640 px, exhaustive-pair and 10k experiments, no tested change moved the pose-accuracy pool (+13.3) on the train mean: shared camera per size -16.1/-15.5/-14.4, SIMPLE_PINHOLE -2.45, 2 px verify +0.16/-0.27, 640 px -0.30 (merged +0.56, amy-driven), 10k -0.33.",
+      "claim_type": "observed",
+      "category": "limitation",
+      "source_ids": [
+        "S300",
+        "S303"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S300",
+          "location": "HANDOVER.md RESULTS 2026-12-05/06 and arms640 lines"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train, 13 folders",
+        "metric": "paired mean delta vs 4k seeds, percent",
+        "setting": "CPU arms on cached matches or re-matched stores",
+        "hardware": "Kaggle",
+        "baseline": "k4s0/k4s1 4k seeds",
+        "value": "see statement"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "audit_waiver_reason": "single-agent file read",
+      "polarity": "negative",
+      "applicability": "Gap G-RQ07a supported: pose accuracy remains unaddressed.",
+      "uncertainty": "Exhaustive-pair result (about 0) is taken from the brief and project memory, not re-read. [evidence-verifier 2026-12-06] HANDOVER.md line 88: cs0 -16.1, cs1 -15.5, cspin0 -14.4; line 84: SIMPLE_PINHOLE -2.45, 2 px +0.16/-0.27; line 102: 640 px -0.30 pure, merged +0.56 amy-driven; table.md 10k -0.33; line 21: exhaustive pairs 'give ~no gain' (amy +2.5, vineyard -0.6). Exhaustive-pair item now confirmed.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "HANDOVER.md line 88: cs0 -16.1, cs1 -15.5, cspin0 -14.4; line 84: SIMPLE_PINHOLE -2.45, 2 px +0.16/-0.27; line 102: 640 px -0.30 pure, merged +0.56 amy-driven; table.md 10k -0.33; line 21: exhaustive pairs 'give ~no gain' (amy +2.5, vineyard -0.6). Exhaustive-pair item now confirmed."
+    },
+    {
+      "id": "C317",
+      "statement": "Candidate explanation by elimination for the hidden -4.81: after the train expectation (about -0.5) and the tested alternatives (seed variance, time-out, contention) are accounted for, a residual of about -4.3 points is unexplained and most plausibly reflects a hidden-folder failure mode of the 10k swaps (few folders amplify it: SE of a mean delta about 1.2-1.7 for 6-12 folders).",
+      "claim_type": "hypothesis",
+      "category": "limitation",
+      "source_ids": [
+        "S300",
+        "S302",
+        "S303",
+        "S304"
+      ],
+      "evidence_locations": [],
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "negative",
+      "applicability": "Drives hidden-robustness requirements.",
+      "uncertainty": "Hidden logs not visible; hidden folder count unknown; Gaussian assumption crude. Test: M14 hidden score (pending) and an isolation pilot (upgrade enabled, replacement blocked) expected to score within +/-0.5 of 68.04 if contention is irrelevant. [evidence-verifier 2026-12-06] Arithmetic basis checks: -4.81 hidden minus -0.53 train expectation = -4.3 residual. SE basis plausible: recomputed sd of the 13 per-folder 10k deltas ~3.7 gives SE ~1.1-1.5 for 6-12 folders (claim 1.2-1.7, same order). Overstated: the statement lists contention and time-out as 'tested' alternatives, but its own uncertainty proposes the contention isolation pilot as a future test and hidden logs are not visible; only seed variance was bounded (sd ~0.34 of three seed means). Hypothesis, unfalsified.",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Arithmetic basis checks: -4.81 hidden minus -0.53 train expectation = -4.3 residual. SE basis plausible: recomputed sd of the 13 per-folder 10k deltas ~3.7 gives SE ~1.1-1.5 for 6-12 folders (claim 1.2-1.7, same order). Overstated: the statement lists contention and time-out as 'tested' alternatives, but its own uncertainty proposes the contention isolation pilot as a future test and hidden logs are not visible; only seed variance was bounded (sd ~0.34 of three seed means). Hypothesis, unfalsified."
+    },
+    {
+      "id": "C500",
+      "statement": "Kaggle allows at most 2 concurrent batch GPU sessions for the account; a re-push was refused with 'Maximum batch GPU session count of 2 reached'. imc-m11-run v1 stayed QUEUED with empty logs and had to be cancelled on the site; m14_quick v1 was also cancelled while queued.",
+      "claim_type": "observed",
+      "category": "limitation",
+      "source_ids": [
+        "S500"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S500",
+          "location": "HANDOVER.md line 75 and line 100"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "negative",
+      "applicability": "Queue wait is unbounded and unquantified; limits parallel A/B arms.",
+      "uncertainty": "Queue duration distribution not measured. [evidence-verifier 2026-12-06] HANDOVER.md line 75: v1 stuck QUEUED with empty logs; v2 re-push refused with 'Maximum batch GPU session count of 2 reached' (v1 queued + m13_match640 running); line 100: m14_quick v1 cancelled (queued). The m11 v1 cancellation on the site is a planned next step in line 75 (v2 later ran), not explicitly recorded as done.",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "HANDOVER.md line 75: v1 stuck QUEUED with empty logs; v2 re-push refused with 'Maximum batch GPU session count of 2 reached' (v1 queued + m13_match640 running); line 100: m14_quick v1 cancelled (queued). The m11 v1 cancellation on the site is a planned next step in line 75 (v2 later ran), not explicitly recorded as done."
+    },
+    {
+      "id": "C501",
+      "statement": "Whether hidden-set scoring reruns draw on the weekly GPU quota is unverified in project docs. M9 notes a rerun is at most 9 h wall on T4x2.",
+      "claim_type": "observed",
+      "category": "cost",
+      "source_ids": [
+        "S503"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S503",
+          "location": "docs/M9.md line 68",
+          "quote": "Whether reruns draw on weekly quota is unverified."
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "Decides how many hidden A/B arms are affordable.",
+      "uncertainty": "Could be resolved by reading quota before/after a rerun (kaggle quota wrapper exists, docs/M2.md line 67). [evidence-verifier 2026-12-06] docs/M9.md line 68 quote verbatim: 'Hidden rerun after a submission: at most 9 h wall on T4 x2 ... Whether reruns draw on weekly quota is unverified.'",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "docs/M9.md line 68 quote verbatim: 'Hidden rerun after a submission: at most 9 h wall on T4 x2 ... Whether reruns draw on weekly quota is unverified.'"
+    },
+    {
+      "id": "C502",
+      "statement": "M8 hidden scoring rerun took about 3 h; m11_run v2 (10k upgrade) save run took 5.3 h (match 7004 s, upgrade 1426 s, map 10306 s).",
+      "claim_type": "observed",
+      "category": "cost",
+      "source_ids": [
+        "S503",
+        "S502",
+        "S500"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S503",
+          "location": "docs/M8.md line 57: 'Rerun took about 3 h'"
+        },
+        {
+          "source_id": "S502",
+          "location": "run_report.json phases (lines 2-15)"
+        },
+        {
+          "source_id": "S500",
+          "location": "HANDOVER.md line 84"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "Per-arm wall time for hidden A/B: about 3 h (4k) to 5.3 h (10k); the m11_run figure is from a save run on 1,945 train images, not a hidden rerun.",
+      "uncertainty": "Hidden-rerun folder sizes unknown; mapper time is superlinear in folder size. [evidence-verifier 2026-12-06] docs/M8.md line 57 'Rerun took about 3 h' verbatim; run_report.json total_s 19076.76 s = 5.30 h with match 7004, upgrade 1426, map 10306; HANDOVER line 84 says 5.3 h. Both correctly labelled (hidden vs train save run).",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "docs/M8.md line 57 'Rerun took about 3 h' verbatim; run_report.json total_s 19076.76 s = 5.30 h with match 7004, upgrade 1426, map 10306; HANDOVER line 84 says 5.3 h. Both correctly labelled (hidden vs train save run)."
+    },
+    {
+      "id": "C503",
+      "statement": "Train mean of three 4k seeds: 73.32 / 73.93 / 73.36 (sample sd about 0.34 over 13 folders). Per-folder seed swing is large on weak folders (amy_gardens 30.54-33.76, fbk_vineyard 42.24-46.09).",
+      "claim_type": "observed",
+      "category": "performance",
+      "source_ids": [
+        "S501",
+        "S500"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S501",
+          "location": "table.md lines 8-9 (per-folder)"
+        },
+        {
+          "source_id": "S500",
+          "location": "HANDOVER.md line 58 (seed means)"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train 13 folders (1,945 images)",
+        "metric": "official mean mAA/cluster score (percent)",
+        "setting": "M8 config, 4k keypoints, mapper seeds 0/1/2",
+        "hardware": "Kaggle CPU kernel (mapper)",
+        "baseline": "n/a",
+        "value": "mean 73.32/73.93/73.36"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "Noise floor for a single run on the train scale; sd of the 3 means computed by feasibility-analyst (estimate).",
+      "uncertainty": "Hidden noise likely larger (fewer, unknown folders); hidden-vs-train divergence was -6.3 points for 10k, far above seed noise. [evidence-verifier 2026-12-06] HANDOVER line 58: 73.32/73.93/73.36; table.md amy 30.72/33.76/30.54 (claim says 30.54-33.76), vineyard 42.24/46.09/44.64. The 'sd about 0.34' is the sd of the three seed means (recomputed 0.34), not an sd 'over 13 folders' as the wording suggests.",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "HANDOVER line 58: 73.32/73.93/73.36; table.md amy 30.72/33.76/30.54 (claim says 30.54-33.76), vineyard 42.24/46.09/44.64. The 'sd about 0.34' is the sd of the three seed means (recomputed 0.34), not an sd 'over 13 folders' as the wording suggests."
+    },
+    {
+      "id": "C504",
+      "statement": "Mapper cost at 4k is about 2.0 s/image (k4s0 4744 s, 13 folders, 1832 registered; 3171 s projected for 1300 images); at 10k about 7.3 s/image (11,346 s for 1300 images, max 14.1 s/image on amy_gardens).",
+      "claim_type": "observed",
+      "category": "cost",
+      "source_ids": [
+        "S501"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S501",
+          "location": "table.md 'Mapper time' lines 29-36"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "Kaggle CPU kernel timings; the 1300-image figures are linear extrapolations in the table.",
+      "uncertainty": "Superlinear for large folders; hidden folder sizes unknown. [evidence-verifier 2026-12-06] table.md Mapper time: k4s0 4744 s, 1832 registered, 2.01 s/image, 3171 s per 1300; 10k combined 7.28 s/image, 11346 s per 1300, max 14.08 s/image (amy_gardens); extrapolation is linear as stated.",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "table.md Mapper time: k4s0 4744 s, 1832 registered, 2.01 s/image, 3171 s per 1300; 10k combined 7.28 s/image, 11346 s per 1300, max 14.08 s/image (amy_gardens); extrapolation is linear as stated."
+    },
+    {
+      "id": "C505",
+      "statement": "FlexGlue matching throughput on T4x2: 7.7 pairs/s (M3), 6.7-7.4 pairs/s at 512 descriptors (M5), 6.73 pairs/s at 10k keypoints (54,265 pairs, 8,383 s), 4.17 pairs/s with 640 descriptors (3.6 GPU-h for 54,265 pairs).",
+      "claim_type": "observed",
+      "category": "cost",
+      "source_ids": [
+        "S503",
+        "S500"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S503",
+          "location": "docs/M3.md line 33"
+        },
+        {
+          "source_id": "S500",
+          "location": "HANDOVER.md lines 58 and 84"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "neutral",
+      "applicability": "Basis for GPU cost per 1,000 extra pair calls.",
+      "uncertainty": "Throughput depends on keypoint count and early-stop; retry pairs on failed pairs may be cheaper or costlier. [evidence-verifier 2026-12-06] Verified: docs/M3.md line 33 '7.7 pairs/s at 4k'; HANDOVER line 58: 6.73 pairs/s, 54,265 pairs, wall 8383 s (arithmetically 54265/6.73 = 8063 s, wall 8383 s includes overhead); line 84: 4.17 pairs/s, 54265 pairs, '3.6 GPU-h matching, wall 13443 s', 512: 6.7-7.4. Imprecise: 54265/4.17 = 13,013 s = 3.6 h of WALL time on two T4s (about 7.2 physical GPU-h), so '3.6 GPU-h' as quoted understates physical GPU-hours by about 2x if GPU-h means per-GPU hours.",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Verified: docs/M3.md line 33 '7.7 pairs/s at 4k'; HANDOVER line 58: 6.73 pairs/s, 54,265 pairs, wall 8383 s (arithmetically 54265/6.73 = 8063 s, wall 8383 s includes overhead); line 84: 4.17 pairs/s, 54265 pairs, '3.6 GPU-h matching, wall 13443 s', 512: 6.7-7.4. Imprecise: 54265/4.17 = 13,013 s = 3.6 h of WALL time on two T4s (about 7.2 physical GPU-h), so '3.6 GPU-h' as quoted understates physical GPU-hours by about 2x if GPU-h means per-GPU hours."
+    },
+    {
+      "id": "C508",
+      "statement": "10k hidden test: m11_run v2 scored 63.23 hidden versus 68.04 for M8, although train offline was 75.22 versus 73.74. Calibration variants (shared camera, SIMPLE_PINHOLE, 2 px verify) and 640 descriptors rejected on train.",
+      "claim_type": "observed",
+      "category": "performance",
+      "source_ids": [
+        "S500"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S500",
+          "location": "HANDOVER.md lines 84-102"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 Ongoing hidden",
+        "metric": "public leaderboard score",
+        "setting": "m11_run v2 vs imc-m8-run v1",
+        "hardware": "Kaggle T4x2",
+        "baseline": "68.04",
+        "value": "63.23"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "negative",
+      "applicability": "Train-to-hidden transfer is unreliable; hidden A/B is needed for anything touching matching/mapping.",
+      "uncertainty": "Cause of divergence unknown. [evidence-verifier 2026-12-06] HANDOVER lines 84-102 and Kaggle CLI submissions list (2026-12-06): M11 10k upgrade 63.23221 vs M8 68.04043; train 75.22 vs 73.74 from scores.csv; calibration and 640 results as C312.",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "HANDOVER lines 84-102 and Kaggle CLI submissions list (2026-12-06): M11 10k upgrade 63.23221 vs M8 68.04043; train 75.22 vs 73.74 from scores.csv; calibration and 640 results as C312."
+    },
+    {
+      "id": "C511",
+      "statement": "Estimate: a hidden A/B arm (full rerun) costs about 3 h wall at 4k and 5-5.5 h at 10k; with 2 concurrent GPU sessions and unmeasured queue time, a realistic throughput is 1-3 distinguishable arms per day, so about 6-15 arms in 10 days, not 50 (5/day x 10).",
+      "claim_type": "estimate",
+      "category": "cost",
+      "source_ids": [
+        "S500",
+        "S502",
+        "S503"
+      ],
+      "basis": "Observed rerun 3 h (M8), 5.3 h save run (m11_run); 2-session cap; queued jobs observed on 2026-12-05/06; 5 submissions/day cap.",
+      "uncertainty": "Wide: queue wait could dominate (hours to a day); rerun-vs-quota charge unverified. [evidence-verifier 2026-12-06] Inputs verified (3 h hidden M8 rerun, 5.3 h train save run for 10k, 2 concurrent GPU sessions limit, no queue data, quota charge unverified), but the 1-3 arms/day figure is an unmeasured estimate. Note 5.3 h is the train save run, not a measured hidden 10k rerun.",
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "neutral",
+      "applicability": "RQ-11 item 1.",
+      "recorded_by": "feasibility-analyst",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Inputs verified (3 h hidden M8 rerun, 5.3 h train save run for 10k, 2 concurrent GPU sessions limit, no queue data, quota charge unverified), but the 1-3 arms/day figure is an unmeasured estimate. Note 5.3 h is the train save run, not a measured hidden 10k rerun."
+    },
+    {
+      "id": "C400",
+      "statement": "The M14 quick-save variant maps only the smallest folder in its save run so that a submittable file exists in well under an hour, while the competition rerun maps everything; therefore a hidden evaluation of any variant is a full notebook rerun (hours of GPU), not a sub-hour job.",
+      "claim_type": "observed",
+      "category": "implementation",
+      "source_ids": [
+        "S500",
+        "S700"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S500",
+          "location": "HANDOVER.md lines 92-97 (2026-12-05 M14 quick-save variant)",
+          "quote": "the save run maps only the smallest folder (so a submittable version exists in well under an hour); the competition rerun maps everything"
+        },
+        {
+          "source_id": "S700",
+          "location": "notebooks/m14_quick.py line 159",
+          "quote": "if not m8.is_rerun():  # QUICK SAVE: the save run maps only the smallest folder; the hidden rerun maps everything"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "neutral",
+      "applicability": "Budgeting of hidden-board A/B arms",
+      "uncertainty": "Which run produces the scored file was not verified [evidence-verifier 2026-12-06] Source ID S400 is not defined in evidence.json; repointed to S500 (HANDOVER) and new S700 (notebooks/m14_quick.py). HANDOVER 2026-12-05 entry verbatim ('the save run maps only the smallest folder ... the competition rerun maps everything'); notebooks/m14_quick.py line 159 'if not m8.is_rerun(): QUICK SAVE ...', imc/m8.py is_rerun() reads KAGGLE_IS_COMPETITION_RERUN. Code behaviour verified; the inference that the scored file always comes from the rerun is Kaggle mechanics, not checked here; 'hours of GPU' follows from the ~3 h M8 rerun (C502).",
+      "recorded_by": "solution-architect",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Source ID S400 is not defined in evidence.json; repointed to S500 (HANDOVER) and new S700 (notebooks/m14_quick.py). HANDOVER 2026-12-05 entry verbatim ('the save run maps only the smallest folder ... the competition rerun maps everything'); notebooks/m14_quick.py line 159 'if not m8.is_rerun(): QUICK SAVE ...', imc/m8.py is_rerun() reads KAGGLE_IS_COMPETITION_RERUN. Code behaviour verified; the inference that the scored file always comes from the rerun is Kaggle mechanics, not checked here; 'hours of GPU' follows from the ~3 h M8 rerun (C502)."
+    },
+    {
+      "id": "C403",
+      "statement": "Estimate: a paper-faithful 10k single-pass re-attempt yields +3 to +8 hidden only if the unstated paper recipe is reproducible by us; probability about 10-20%, expected value about +0.5 to +1.2.",
+      "claim_type": "estimate",
+      "category": "performance",
+      "source_ids": [],
+      "basis": "Paper reports +8.4 for 4k to 10k (C100); our train admit-all about -0.3 to -0.5 (C305) and hidden -4.81 (C005) with no identified mechanism.",
+      "impact": "high",
+      "verification_status": "unverifiable",
+      "polarity": "neutral",
+      "applicability": "Candidate 3",
+      "uncertainty": "Probability is judgment, not measured [evidence-verifier 2026-12-06] Estimate with no basis source and no evidence locations; probability and expected value are judgment. Nothing to audit beyond noting that the premise (paper recipe unreproducible) is supported by C004/C100.",
+      "recorded_by": "solution-architect",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Estimate with no basis source and no evidence locations; probability and expected value are judgment. Nothing to audit beyond noting that the premise (paper recipe unreproducible) is supported by C004/C100."
+    },
+    {
+      "id": "C407",
+      "statement": "Hypothesis: the paper's 10k row differs from our 10k run in detector (RaCo), covisibility threshold (0.9), 10k-specific model input or sparse-to-dense mode, pair selection or mapper budget.",
+      "claim_type": "hypothesis",
+      "category": "method",
+      "source_ids": [],
+      "basis": "Paper does not describe the IMC pipeline (C101); RaCo best detector in its tables (C102).",
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "neutral",
+      "applicability": "Candidate 3",
+      "uncertainty": "Test: direct read of Table 5 caption and Section 4.5; train admit-all pilot on swing folders [evidence-verifier 2026-12-06] Premise supported: FlexGlue Table 5/Sec. 4.5 give no detector, covisibility threshold, pair selection or mapper for the 10k row. But the 'covisibility threshold 0.9' appears in the paper only for ETH3D, so it is a guess, not a paper-derived difference. Hypotheses remain untested.",
+      "recorded_by": "solution-architect",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Premise supported: FlexGlue Table 5/Sec. 4.5 give no detector, covisibility threshold, pair selection or mapper for the 10k row. But the 'covisibility threshold 0.9' appears in the paper only for ETH3D, so it is a guess, not a paper-derived difference. Hypotheses remain untested."
+    },
+    {
+      "id": "C408",
+      "statement": "Hypothesis: hidden run-to-run noise of an unchanged notebook has sd about 0.3-1.0 points; measurable by one M8 rerun with a different mapper seed.",
+      "claim_type": "hypothesis",
+      "category": "limitation",
+      "source_ids": [],
+      "basis": "Train mean seed span 0.61 (C310); hidden has fewer, unknown folders so noise is plausibly larger.",
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "neutral",
+      "applicability": "Candidate 1 validity",
+      "uncertainty": "Only one hidden observation of M8 exists [evidence-verifier 2026-12-06] Basis thin: only one hidden M8 observation exists; train seed sd of three means 0.34 supports only the low end; hidden uses fewer, unknown folders so noise is probably larger. Untested hypothesis.",
+      "recorded_by": "solution-architect",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Basis thin: only one hidden M8 observation exists; train seed sd of three means 0.34 supports only the low end; hidden uses fewer, unknown folders so noise is probably larger. Untested hypothesis."
+    },
+    {
+      "id": "C003",
+      "statement": "The installed pycolmap 4.2.1 exposes global_mapping(database_path, image_path, output_path, options) -> dict[int, Reconstruction] ('global SfM (GLOMAP)'), plus bundle_adjustment, triangulate_points, IncrementalTriangulator, estimate_and_refine_absolute_pose, align_reconstructions_via_* and pose-prior BA. A global-mapper arm and a retriangulate+global-BA refinement arm need no new packages.",
+      "claim_type": "observed",
+      "category": "implementation",
+      "source_ids": [
+        "S003"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S003",
+          "location": "pycolmap.global_mapping.__doc__",
+          "quote": "Recover 3D points and camera poses using global SfM (GLOMAP)"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "positive",
+      "applicability": "Makes candidate solver arms cheap to pilot on CPU kernels with cached matches.",
+      "uncertainty": "Same functions assumed in the Linux Kaggle wheel (same version string 4.2.1); not re-checked on Kaggle. [evidence-verifier 2026-12-06] Local venv build/m3venv pycolmap 4.2.1: global_mapping(database_path, image_path, output_path, options: GlobalPipelineOptions) -> dict[int, Reconstruction], docstring 'Recover 3D points and camera poses using global SfM (GLOMAP)'; bundle_adjustment, triangulate_points, IncrementalTriangulator, estimate_and_refine_absolute_pose, hierarchical_mapping, align_reconstructions_via_{points,proj_centers,reprojections} present. Pose-prior BA symbol not individually enumerated. Linux Kaggle wheel not checked.",
+      "recorded_by": "lead",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "audit_waiver_reason": "Direct local introspection by the lead; the evidence-verifier re-checks wheel parity.",
+      "verification_note": "Local venv build/m3venv pycolmap 4.2.1: global_mapping(database_path, image_path, output_path, options: GlobalPipelineOptions) -> dict[int, Reconstruction], docstring 'Recover 3D points and camera poses using global SfM (GLOMAP)'; bundle_adjustment, triangulate_points, IncrementalTriangulator, estimate_and_refine_absolute_pose, hierarchical_mapping, align_reconstructions_via_{points,proj_centers,reprojections} present. Pose-prior BA symbol not individually enumerated. Linux Kaggle wheel not checked."
+    },
+    {
+      "id": "C004",
+      "statement": "FlexGlue Table 5 and Section 4.5 do not state the detector, matching mode, pair selection, covisibility threshold or mapper for the 10k IMC2025 row (74.07 ongoing); the text says only 'FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning'. The 4k row uses 4096 DaD keypoints.",
+      "claim_type": "observed",
+      "category": "method",
+      "source_ids": [
+        "S100"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S100",
+          "location": "Section 4.5 Multi-view estimation, Results",
+          "quote": "FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning"
+        }
+      ],
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "The paper's 10k recipe cannot be copied exactly; our 10k design (two-pass upgrade) is not the paper's design.",
+      "uncertainty": "Supplementary material beyond the arXiv HTML was not checked. [evidence-verifier 2026-12-06] Source ID S004 is not defined in evidence.json; source_ids/evidence_locations repointed to S100. Quote verbatim in 2610.32976v1 Sec. 6.1 (paper Sec. 4.5): 'FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning'; the same text says 'with 4096 DaD keypoints only' for the 4k case; no detector/mapper/threshold stated; 'mapper' has 0 hits.",
+      "recorded_by": "lead",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "audit_waiver_reason": "Lead read the primary text directly; verifier asked to re-check.",
+      "verification_note": "Source ID S004 is not defined in evidence.json; source_ids/evidence_locations repointed to S100. Quote verbatim in 2610.32976v1 Sec. 6.1 (paper Sec. 4.5): 'FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning'; the same text says 'with 4096 DaD keypoints only' for the 4k case; no detector/mapper/threshold stated; 'mapper' has 0 hits."
+    },
+    {
+      "id": "C005",
+      "statement": "Kaggle API on 2026-12-06: leaderboard 77.90008 (Philipp Lindenberger, 2026-11-12), 77.16102 (2026-12-05), 70.41630, 68.04043 (us), 67.69936. Our submissions: M8 4k 68.04043; M11 10k upgrade 63.23221; M14 strict-swap PENDING.",
+      "claim_type": "observed",
+      "category": "performance",
+      "source_ids": [
+        "S005"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S005",
+          "location": "CLI leaderboard and submissions output",
+          "quote": "59389004 ... M11 10k upgrade pass (train 75.22) ... COMPLETE 63.23221"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC 2025 Ongoing hidden test",
+        "metric": "Kaggle score (harmonic mean of mAA and clustering, averaged over folders)",
+        "setting": "combined ongoing leaderboard",
+        "hardware": "Kaggle T4x2",
+        "baseline": "M8 68.04043",
+        "value": "77.90 / 77.16 / 70.42 / 68.04 / 63.23"
+      },
+      "impact": "high",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "Defines the gap: +2.38 to 3rd, +9.12 to 2nd.",
+      "uncertainty": "Leaderboard moves daily. [evidence-verifier 2026-12-06] Re-run kaggle CLI 2026-12-06: leaderboard 77.90008 (Philipp Lindenberger 2026-11-12), 77.16102 (2026-12-05), 70.41630, 68.04043 (Yesaullah Sheikh, 4th), 67.69936; submissions 68.04043 (M8), 63.23221 (M11 10k), M14 PENDING (ref 59410170).",
+      "recorded_by": "lead",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "audit_waiver_reason": "Direct API read.",
+      "verification_note": "Re-run kaggle CLI 2026-12-06: leaderboard 77.90008 (Philipp Lindenberger 2026-11-12), 77.16102 (2026-12-05), 70.41630, 68.04043 (Yesaullah Sheikh, 4th), 67.69936; submissions 68.04043 (M8), 63.23221 (M11 10k), M14 PENDING (ref 59410170)."
+    },
+    {
+      "id": "C006",
+      "statement": "Pilot A (zero GPU, lead computation): across the three 4k mapper seeds on the 13 train folders, the per-folder ORACLE best seed gives 74.14 vs the seed average 73.54 (+0.60). Label-free selectors lose: 'most registered, then largest model, then fewer models' 73.36 (-0.18); 'largest model, then registered' 73.43 (-0.11). Registered counts are identical across seeds in 10 of 13 folders, so they carry almost no selection signal.",
+      "claim_type": "observed",
+      "category": "performance",
+      "source_ids": [
+        "S006"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S006",
+          "location": "scores.k4s0/k4s1/k4s2 and folders.*.registered/models; analysis in lead transcript 2026-12-06"
+        }
+      ],
+      "performance_context": {
+        "dataset": "IMC25 train, 13 folders",
+        "metric": "official score (mean over folders)",
+        "setting": "4k FlexGlue matches fixed, mapper seeds 0/1/2, no time guard",
+        "hardware": "Kaggle CPU kernel (4 vCPU)",
+        "baseline": "seed average 73.54",
+        "value": "oracle +0.60; selectors -0.18 / -0.11"
+      },
+      "impact": "high",
+      "verification_status": "partially_verified",
+      "polarity": "negative",
+      "applicability": "Bounds the multi-seed selection part of the hybrid candidate: below the architect's 0.8 oracle stop rule; a real selector would recover only part of +0.60.",
+      "uncertainty": "Three seeds only; hidden folders differ; a geometry-based (non-count) selector was not tested. [evidence-verifier 2026-12-06] Reproduced from m11_arms_a_results.json: seed means 73.32/73.93/73.36; average 73.54; per-folder oracle max 74.14 (+0.60); selector 'most registered, largest model, fewer models' 73.36 (-0.18); 'largest model, then registered' 73.43 (-0.11). DISCREPANCY: registered counts are identical across seeds in 9 of 13 folders (differ in stairs, amy, heritage, lizard), not 10. Conclusion (counts carry little selection signal) unchanged.",
+      "recorded_by": "lead",
+      "recorded_at": "2026-12-06",
+      "audit_waiver_reason": "Deterministic computation on a project file; verifier may re-run.",
+      "audited_by": "evidence-verifier",
+      "verification_note": "Reproduced from m11_arms_a_results.json: seed means 73.32/73.93/73.36; average 73.54; per-folder oracle max 74.14 (+0.60); selector 'most registered, largest model, fewer models' 73.36 (-0.18); 'largest model, then registered' 73.43 (-0.11). DISCREPANCY: registered counts are identical across seeds in 9 of 13 folders (differ in stairs, amy, heritage, lizard), not 10. Conclusion (counts carry little selection signal) unchanged."
+    },
+    {
+      "id": "C308",
+      "statement": "The M8 hidden rerun took about 3 h.",
+      "claim_type": "reported",
+      "category": "implementation",
+      "source_ids": [
+        "S309"
+      ],
+      "evidence_locations": [
+        {
+          "source_id": "S309",
+          "location": "docs/M8.md result line",
+          "quote": "Rerun took about 3 h."
+        }
+      ],
+      "impact": "medium",
+      "verification_status": "verified_primary",
+      "polarity": "neutral",
+      "applicability": "Basis for the hidden time-budget estimate.",
+      "uncertainty": "Team-written note; run logs themselves not in our files. [evidence-verifier 2026-12-06] docs/M8.md line 57: 'Rerun took about 3 h' verbatim (team-written note).",
+      "recorded_by": "gap-investigator",
+      "recorded_at": "2026-12-06",
+      "audited_by": "evidence-verifier",
+      "verification_note": "docs/M8.md line 57: 'Rerun took about 3 h' verbatim (team-written note)."
+    }
+  ]
+}

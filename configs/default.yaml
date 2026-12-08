@@ -1,0 +1,85 @@
+# Placeholder config; real settings arrive with later modules.
+competition: image-matching-challenge-2025-ongoing
+seed: 0
+
+# M7 time guard: seconds after the notebook's true start (env IMC_GUARD_SCALE / IMC_GUARD_<PHASE>_S override)
+guard:
+  cheap_end_s: 26100      # 7h15m: stop dispatching new work
+  map_end_s: 28200        # 7h50m: no mapper runs past this
+  final_write_s: 28800    # 8h: final CSV is written
+  hard_exit_s: 29400      # 8h10m: watchdog os._exit
+  prepare_frac: 0.35      # M8 prepare child stops extraction at start + this * cheap_end_s (IMC_GUARD_SCALE shrinks it); Deadline ignores this key
+  # Mapping defaults from the Kaggle CPU run imc-m6-cpu (2026-11-29, 4 vCPU, one mapper at a time, ~3.9 s/image, pt_* folders 800-1060 s at 200-225 images)
+  min_covisibility: 0.7   # cov07 beat 0.5: mean train score 73.4 vs 68.1 (untuned, picked on the same 13 folders)
+  map_slots: 1            # measured with one mapper at 4 threads; 2 slots untested on 4 vCPUs
+  per_image_s: 5.5        # cap = max(map_floor_s, 5.5 * n_images): 225 images -> 1237 s (the pt_* folders need up to ~1060 s)
+  map_floor_s: 180
+
+# M11 upgrade pass: re-match the kept pairs at n_kp keypoints and remap folders, weakest first, while the guard allows.
+# Off by default; `scripts/build_m8_run.py --upgrade` turns it on in the embedded config (docs/M11.md).
+upgrade:
+  enabled: false
+  n_kp: 10000             # keypoint prefix used by the upgrade matching and the remap
+  tag: k10                # match store of the upgrade run (must differ from matching.tag)
+  rule: weak_image        # pair ranking: weak_image | matches
+  frac: 1.0               # fraction of the kept pairs that is re-matched, best ranked first
+  pairs_per_s: 6.0        # admission estimate only (M3: 6.85 pairs/s at 10k on two T4s)
+  est_per_image_s: 10     # remap estimate (admission, pending work) = max(map_floor_s, this * n_images); unmeasured at 10k
+  per_image_s: 20         # remap kill cap = max(map_floor_s, per_image_s * n_images), never past map_end
+  map_floor_s: 300
+  est_cheap_s_per_image: 4   # estimate for cheap-pass mapping still pending (M8: about 3.9 s/image)
+  margin_s: 600
+  min_registered_frac: 1.0   # a remap replaces a folder only if it registers >= ceil(frac * current)
+  min_registered_gain: 0     # ... and >= current + this (1 = strictly more; M14 train: equal-count swaps lost on ETs/church)
+
+# M6 COLMAP bridge
+colmap:
+  camera_model: SIMPLE_RADIAL
+  num_threads: 4
+  random_seed: 0
+  verify:
+    min_num_inliers: 15
+    max_error: 4.0
+    min_inlier_ratio: 0.0
+  mapper:
+    multiple_models: true
+    max_num_models: 50
+    max_model_overlap: 20
+    min_model_size: 3        # COLMAP default 10 can drop a small scene
+    min_num_matches: 15
+    extract_colors: false
+    structure_less_registration_fallback: false   # [E] slow (about 20 s per failed image locally)
+  split:                     # imc.scene_split (M15): split a model by its 3D tracks, poses unchanged
+    enabled: false
+    min_child: 12
+    max_k: 4
+    max_escape: 0.015
+  small_topk:                # M17: kres keypoint cap, only on folders of mostly small images (m16 topk_a)
+    enabled: false
+    base_k: 4096
+    min_long: 1000
+    floor_k: 1024
+    max_mean_k: 3000
+  min_match_score: null      # optional pre-filter on PairMatches.score
+  deadline_margin_s: 5.0
+
+# M4 pipeline core
+pipeline:
+  detector: dad
+  n_max: 10000
+  n_cheap: 4096
+  detect_resize: 1024
+  describe_input: area512
+  desc_dtype: float16
+  global: {model: flexglue_gem, gem_p: 3}
+  pairs: {match_budget_s: 9000, pairs_per_s: 7.7, derate: 0.8, k_min: 20, twohop_frac: 0.1}
+  cache_root: build/cache        # /tmp/imc_cache on Kaggle
+  workers: {chunk_images: 8, chunk_pairs: 64}
+
+# M5 matching engine
+matching:
+  tag: main
+  feat_cache: 48          # descriptor sets kept per worker
+  min_covisibility: 0.0   # post-filter in assemble(); the main run never filters
+  min_matches: 1
+  min_score: null         # per-match post-filter (can only raise FlexGlue's filter_threshold)

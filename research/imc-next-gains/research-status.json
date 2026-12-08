@@ -1,0 +1,579 @@
+{
+  "schema_version": "1.0",
+  "slug": "imc-next-gains",
+  "title": "IMC 2025 Ongoing: next significant leaderboard gains beyond 68.04",
+  "mode": "deep",
+  "status": "awaiting_approval",
+  "research_complete": true,
+  "created_at": "2026-12-06T03:05:58+05:00",
+  "updated_at": "2026-12-06T03:35:07+05:00",
+  "research_as_of": "2026-12-06",
+  "stale_after_days": 90,
+  "sessions": [
+    "93b82d3e-3c6a-494d-8237-792abd7ecb12"
+  ],
+  "phases": [
+    {
+      "id": 0,
+      "name": "Project brief",
+      "state": "done",
+      "updated_at": "2026-12-06T03:07:14+05:00",
+      "note": "Brief written from questionnaire (1-2 wk, exclude NC, deep, ~30 GPU-h/wk)"
+    },
+    {
+      "id": 1,
+      "name": "Research questions and search strategy",
+      "state": "done",
+      "updated_at": "2026-12-06T03:07:14+05:00",
+      "note": "13 RQs, roles and queries"
+    },
+    {
+      "id": 2,
+      "name": "Independent search and analysis",
+      "state": "done",
+      "updated_at": "2026-12-06T03:19:18+05:00",
+      "note": "3 workers + lead evidence merged; 02/03 written"
+    },
+    {
+      "id": 3,
+      "name": "Evidence registry",
+      "state": "done",
+      "updated_at": "2026-12-06T03:19:19+05:00",
+      "note": "3 workers + lead evidence merged; 02/03 written"
+    },
+    {
+      "id": 4,
+      "name": "Competing hypotheses and designs",
+      "state": "done",
+      "updated_at": "2026-12-06T03:31:29+05:00",
+      "note": "see deliverables 04-07"
+    },
+    {
+      "id": 5,
+      "name": "Cross-examination",
+      "state": "done",
+      "updated_at": "2026-12-06T03:31:29+05:00",
+      "note": "see deliverables 04-07"
+    },
+    {
+      "id": 6,
+      "name": "Verification",
+      "state": "done",
+      "updated_at": "2026-12-06T03:31:30+05:00",
+      "note": "see deliverables 04-07"
+    },
+    {
+      "id": 7,
+      "name": "Evaluation and recommendation",
+      "state": "done",
+      "updated_at": "2026-12-06T03:31:30+05:00",
+      "note": "see deliverables 04-07"
+    },
+    {
+      "id": 8,
+      "name": "Proof-of-concept plan",
+      "state": "done",
+      "updated_at": "2026-12-06T03:32:48+05:00",
+      "note": "6 experiments proposed, none run"
+    },
+    {
+      "id": 9,
+      "name": "Dossier and blueprint",
+      "state": "done",
+      "updated_at": "2026-12-06T03:34:04+05:00",
+      "note": "dossier 10-13 written"
+    },
+    {
+      "id": 10,
+      "name": "Validation and approval gate",
+      "state": "done",
+      "updated_at": "2026-12-06T03:35:07+05:00",
+      "note": "validated; held at user approval gate"
+    }
+  ],
+  "team": {
+    "requested": "agent_team",
+    "launched": false,
+    "mechanism": "subagents",
+    "members": [],
+    "reason": "deep-mode gate closed: teammate guard unverified",
+    "checked_at": "2026-12-06T03:06:05+05:00"
+  },
+  "critical_issues": [],
+  "experiments": [
+    {
+      "id": "EXP-001",
+      "title": "Resolution-aware keypoint budget on cached 4k matches (CPU kernel)",
+      "state": "proposed",
+      "hypothesis": "H-08: fewer keypoints on small/upsampled images raise camera accuracy",
+      "cost": "none (Kaggle CPU kernel, ~4-8 h wall)",
+      "downloads": "none",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "EXP-002",
+      "title": "Final-BA hardening + small-folder global mapper on saved 4k models (CPU kernel)",
+      "state": "proposed",
+      "hypothesis": "H-03: unexploited pose error remains after COLMAP's final BA; global mapper wins on small folders",
+      "cost": "none (Kaggle CPU kernel, ~2-4 h)",
+      "downloads": "none",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "EXP-003",
+      "title": "Conservative track-graph scene split with harm bound on 13 folders (CPU kernel)",
+      "state": "proposed",
+      "hypothesis": "H-10: a conservative split recovers vineyard/haiper without splitting single-scene folders",
+      "cost": "none (Kaggle CPU kernel, ~1-3 h)",
+      "downloads": "none",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "EXP-004",
+      "title": "Fragmentation-triggered 10k on cached 10k matches, admit-all, both seeds (CPU kernel)",
+      "state": "proposed",
+      "hypothesis": "H-09: 10k helps only fragmented/under-registered folders",
+      "cost": "none (Kaggle CPU kernel, ~4-8 h)",
+      "downloads": "none",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "EXP-005",
+      "title": "Confirm B1 with a real FlexGlue re-match at the chosen K (GPU)",
+      "state": "proposed",
+      "hypothesis": "Prefix filtering approximates re-matching with fewer keypoints",
+      "cost": "~2.4-4 physical T4 GPU-h of Kaggle quota",
+      "downloads": "none",
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "EXP-006",
+      "title": "Hidden bundle submission + M8 seed re-draws (submissions)",
+      "state": "proposed",
+      "hypothesis": "Bundle of passed pilots beats 68.04; re-draws measure hidden noise",
+      "cost": "~3 h hidden rerun per submission; GPU quota charge unverified",
+      "downloads": "none",
+      "approved_by": null,
+      "approved_at": null
+    }
+  ],
+  "evaluation": {
+    "criteria": [
+      {
+        "id": "gain",
+        "name": "Expected hidden-score gain",
+        "weight": 0.35,
+        "definition": "Expected improvement of the hidden leaderboard score if executed well. 1 = <=0 or likely negative; 5 = plausibly >= +2.4 (3rd place).",
+        "higher_is_better": true
+      },
+      {
+        "id": "transfer",
+        "name": "Transfer robustness / downside safety",
+        "weight": 0.2,
+        "definition": "Likelihood the change transfers to hidden without regressions (folder-level monotone, fallback, evidence across seeds). 1 = repeats a refuted pattern or can lose several points; 5 = cannot lose more than noise by construction.",
+        "higher_is_better": true
+      },
+      {
+        "id": "evidence",
+        "name": "Strength of supporting evidence",
+        "weight": 0.1,
+        "definition": "Quality of evidence that the mechanism works on IMC-like data. 1 = hypothesis only; 5 = measured on our data or on the same board.",
+        "higher_is_better": true
+      },
+      {
+        "id": "time",
+        "name": "Deliverable within 1-2 weeks by 2 students",
+        "weight": 0.15,
+        "definition": "Engineering + pilot + hidden validation fit inside the deadline. 1 = >2 weeks or blocked; 5 = <=3 days.",
+        "higher_is_better": true
+      },
+      {
+        "id": "gpu",
+        "name": "Fit to ~30 GPU-h/week experiment budget and 9 h runtime",
+        "weight": 0.1,
+        "definition": "GPU quota and runtime headroom. 1 = needs most of the budget or risks the 9 h limit; 5 = pilots on free CPU kernels, negligible runtime.",
+        "higher_is_better": true
+      },
+      {
+        "id": "novel",
+        "name": "Identifiable own component for the course report",
+        "weight": 0.05,
+        "definition": "Secondary priority (brief). 1 = pure parameter toggles; 5 = a clearly original, defensible method component.",
+        "higher_is_better": true
+      },
+      {
+        "id": "licence",
+        "name": "Licence cleanliness",
+        "weight": 0.05,
+        "definition": "1 = depends on unverified or restrictive weights; 5 = only BSD/MIT/Apache code and weights or the accepted status quo.",
+        "higher_is_better": true
+      }
+    ],
+    "weights_locked_at": "2026-12-06T03:21:42+05:00",
+    "candidates": [
+      {
+        "id": "A",
+        "name": "M8 unchanged + best-of seed re-draws on the hidden board",
+        "tags": [
+          "baseline"
+        ]
+      },
+      {
+        "id": "B",
+        "name": "Precision stack on cached 4k matches: resolution-aware keypoint budget + final-BA hardening, folder fallback",
+        "tags": [
+          "hybrid"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "Fragmentation-triggered densification (10k only where the 4k model is fragmented/under-registered)",
+        "tags": [
+          "ambitious"
+        ]
+      },
+      {
+        "id": "D",
+        "name": "Conservative metric-aware scene split of merged models",
+        "tags": [
+          "ambitious"
+        ]
+      },
+      {
+        "id": "E",
+        "name": "Paper-faithful single-pass 10k re-attempt (RaCo, covis 0.9)",
+        "tags": [
+          "ambitious"
+        ]
+      },
+      {
+        "id": "F",
+        "name": "Targeted rescue of unregistered images (rotation/crop re-match + absolute-pose registration)",
+        "tags": [
+          "hybrid"
+        ]
+      }
+    ],
+    "scores": {
+      "A": {
+        "gain": 2,
+        "transfer": 5,
+        "evidence": 3,
+        "time": 5,
+        "gpu": 3,
+        "novel": 1,
+        "licence": 5
+      },
+      "B": {
+        "gain": 3,
+        "transfer": 3,
+        "evidence": 3,
+        "time": 4,
+        "gpu": 5,
+        "novel": 3,
+        "licence": 5
+      },
+      "C": {
+        "gain": 3,
+        "transfer": 2,
+        "evidence": 3,
+        "time": 3,
+        "gpu": 4,
+        "novel": 3,
+        "licence": 5
+      },
+      "D": {
+        "gain": 3,
+        "transfer": 2,
+        "evidence": 2,
+        "time": 3,
+        "gpu": 5,
+        "novel": 4,
+        "licence": 5
+      },
+      "E": {
+        "gain": 2,
+        "transfer": 1,
+        "evidence": 1,
+        "time": 2,
+        "gpu": 1,
+        "novel": 1,
+        "licence": 3
+      },
+      "F": {
+        "gain": 2,
+        "transfer": 3,
+        "evidence": 1,
+        "time": 3,
+        "gpu": 3,
+        "novel": 3,
+        "licence": 5
+      }
+    },
+    "ranked_at": "2026-12-06T03:29:33+05:00",
+    "ranking": [
+      {
+        "candidate": "B",
+        "total": 3.45
+      },
+      {
+        "candidate": "A",
+        "total": 3.35
+      },
+      {
+        "candidate": "D",
+        "total": 3.05
+      },
+      {
+        "candidate": "C",
+        "total": 3.0
+      },
+      {
+        "candidate": "F",
+        "total": 2.55
+      },
+      {
+        "candidate": "E",
+        "total": 1.6
+      }
+    ],
+    "top": "B",
+    "margin": 0.1,
+    "sensitivity": {
+      "method": "one-at-a-time relative weight perturbation with renormalisation",
+      "perturbation": 0.2,
+      "flips": [
+        {
+          "criterion": "transfer",
+          "change": "+20%",
+          "new_top": "A",
+          "new_total": 3.4325
+        }
+      ],
+      "robust": false,
+      "close_call": true
+    }
+  },
+  "validation": {
+    "at": "2026-12-06T03:35:07+05:00",
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "claims never cited in the dossier: C300, C301, C320, C401, C402, C403, C404, C405, C406, C407, C408, C409, C506, C507, C508 …"
+    ],
+    "stats": {
+      "sources": 60,
+      "primary_sources": 55,
+      "claims": 95,
+      "high_impact_claims": 45,
+      "verified_claims": 41,
+      "negative_results": 27,
+      "errors": 0,
+      "warnings": 1
+    },
+    "artifact_digest": "98d77f34b870eee15ed8e13794ae739df9b4c64a4a3693cf818ab09f745879d8"
+  },
+  "approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_at": null,
+    "artifact_digest": "98d77f34b870eee15ed8e13794ae739df9b4c64a4a3693cf818ab09f745879d8"
+  },
+  "history": [
+    {
+      "at": "2026-12-06T03:05:58+05:00",
+      "event": "init",
+      "detail": "mode=deep"
+    },
+    {
+      "at": "2026-12-06T03:06:05+05:00",
+      "event": "team",
+      "detail": "{\"launched\": false, \"mechanism\": \"subagents\", \"reason\": \"deep-mode gate closed: teammate guard unverified\"}"
+    },
+    {
+      "at": "2026-12-06T03:07:14+05:00",
+      "event": "phase",
+      "detail": "0=done Brief written from questionnaire (1-2 wk, exclude NC, deep, ~30 GPU-h/wk)"
+    },
+    {
+      "at": "2026-12-06T03:07:14+05:00",
+      "event": "phase",
+      "detail": "1=done 13 RQs, roles and queries"
+    },
+    {
+      "at": "2026-12-06T03:16:48+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/literature-researcher-evidence.json: +8 sources, +12 claims, 0 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:16:48+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/implementation-analyst-evidence.json: +14 sources, +15 claims, 0 updated, 3 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:16:57+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/gap-investigator-evidence.json: +21 sources, +22 claims, 0 updated, 1 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:16:58+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/lead-evidence.json: +4 sources, +5 claims, 0 updated, 1 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:19:18+05:00",
+      "event": "phase",
+      "detail": "2=done 3 workers + lead evidence merged; 02/03 written"
+    },
+    {
+      "at": "2026-12-06T03:19:19+05:00",
+      "event": "phase",
+      "detail": "3=done 3 workers + lead evidence merged; 02/03 written"
+    },
+    {
+      "at": "2026-12-06T03:19:52+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/feasibility-analyst-evidence.json: +6 sources, +18 claims, 0 updated, 1 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:20:33+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/lead2-evidence.json: +1 sources, +1 claims, 0 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:20:40+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/solution-architect-evidence.json: +0 sources, +10 claims, 0 updated, 1 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:21:42+05:00",
+      "event": "weights_locked",
+      "detail": "[[\"gain\", 0.35], [\"transfer\", 0.2], [\"evidence\", 0.1], [\"time\", 0.15], [\"gpu\", 0.1], [\"novel\", 0.05], [\"licence\", 0.05]]"
+    },
+    {
+      "at": "2026-12-06T03:28:03+05:00",
+      "event": "validate",
+      "detail": "passed=False errors=83"
+    },
+    {
+      "at": "2026-12-06T03:28:07+05:00",
+      "event": "validate",
+      "detail": "passed=False errors=83"
+    },
+    {
+      "at": "2026-12-06T03:28:32+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/lead3-evidence.json: +2 sources, +2 claims, 0 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:28:32+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/adversarial-reviewer-evidence.json: +3 sources, +10 claims, 0 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:29:00+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/evidence-verifier-evidence.json: +1 sources, +0 claims, 36 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:29:08+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/fix-perf-evidence.json: +0 sources, +0 claims, 4 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:29:33+05:00",
+      "event": "evaluate",
+      "detail": "top=B margin=0.1 robust=False"
+    },
+    {
+      "at": "2026-12-06T03:31:29+05:00",
+      "event": "phase",
+      "detail": "4=done see deliverables 04-07"
+    },
+    {
+      "at": "2026-12-06T03:31:29+05:00",
+      "event": "phase",
+      "detail": "5=done see deliverables 04-07"
+    },
+    {
+      "at": "2026-12-06T03:31:30+05:00",
+      "event": "phase",
+      "detail": "6=done see deliverables 04-07"
+    },
+    {
+      "at": "2026-12-06T03:31:30+05:00",
+      "event": "phase",
+      "detail": "7=done see deliverables 04-07"
+    },
+    {
+      "at": "2026-12-06T03:32:45+05:00",
+      "event": "experiment_propose",
+      "detail": "EXP-001: Resolution-aware keypoint budget on cached 4k matches (CPU kernel)"
+    },
+    {
+      "at": "2026-12-06T03:32:46+05:00",
+      "event": "experiment_propose",
+      "detail": "EXP-002: Final-BA hardening + small-folder global mapper on saved 4k models (CPU kernel)"
+    },
+    {
+      "at": "2026-12-06T03:32:46+05:00",
+      "event": "experiment_propose",
+      "detail": "EXP-003: Conservative track-graph scene split with harm bound on 13 folders (CPU kernel)"
+    },
+    {
+      "at": "2026-12-06T03:32:47+05:00",
+      "event": "experiment_propose",
+      "detail": "EXP-004: Fragmentation-triggered 10k on cached 10k matches, admit-all, both seeds (CPU kernel)"
+    },
+    {
+      "at": "2026-12-06T03:32:47+05:00",
+      "event": "experiment_propose",
+      "detail": "EXP-005: Confirm B1 with a real FlexGlue re-match at the chosen K (GPU)"
+    },
+    {
+      "at": "2026-12-06T03:32:48+05:00",
+      "event": "experiment_propose",
+      "detail": "EXP-006: Hidden bundle submission + M8 seed re-draws (submissions)"
+    },
+    {
+      "at": "2026-12-06T03:32:48+05:00",
+      "event": "phase",
+      "detail": "8=done 6 experiments proposed, none run"
+    },
+    {
+      "at": "2026-12-06T03:34:04+05:00",
+      "event": "phase",
+      "detail": "9=done dossier 10-13 written"
+    },
+    {
+      "at": "2026-12-06T03:34:04+05:00",
+      "event": "validate",
+      "detail": "passed=False errors=19"
+    },
+    {
+      "at": "2026-12-06T03:34:38+05:00",
+      "event": "merge_evidence",
+      "detail": "research/imc-next-gains/work/fix-adv-evidence.json: +0 sources, +0 claims, 4 updated, 0 duplicate sources aliased"
+    },
+    {
+      "at": "2026-12-06T03:34:38+05:00",
+      "event": "validate",
+      "detail": "passed=True errors=0"
+    },
+    {
+      "at": "2026-12-06T03:35:06+05:00",
+      "event": "validate",
+      "detail": "passed=True errors=0"
+    },
+    {
+      "at": "2026-12-06T03:35:07+05:00",
+      "event": "finalize",
+      "detail": "digest=98d77f34b870"
+    }
+  ]
+}

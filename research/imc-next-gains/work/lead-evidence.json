@@ -1,0 +1,223 @@
+{
+ "sources": [
+  {
+   "id": "S001",
+   "type": "repository",
+   "title": "Project Kaggle kernel builder m3_builder.py (pinned dependency commits)",
+   "authors": [
+    "project team"
+   ],
+   "year": 2026,
+   "identifiers": {
+    "path": "build/kernels/m3_builder/m3_builder.py"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Grep",
+   "access_level": "repository_files",
+   "primary": true
+  },
+  {
+   "id": "S002",
+   "type": "other",
+   "title": "Kaggle API: public kernels list for image-matching-challenge-2025-ongoing (sorted by dateRun)",
+   "authors": [
+    "Kaggle"
+   ],
+   "year": 2026,
+   "url": "https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing/code",
+   "identifiers": {
+    "cli": "kaggle kernels list --competition image-matching-challenge-2025-ongoing --sort-by dateRun"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "kaggle CLI 2.2.5",
+   "access_level": "web_page",
+   "primary": true
+  },
+  {
+   "id": "S003",
+   "type": "documentation",
+   "title": "pycolmap 4.2.1 Python API as installed in project venv (dir(pycolmap), global_mapping docstring)",
+   "authors": [
+    "COLMAP developers"
+   ],
+   "year": 2026,
+   "url": "https://pypi.org/project/pycolmap/4.2.1/",
+   "identifiers": {
+    "local": "build/m3venv pycolmap 4.2.1"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "Bash (python introspection)",
+   "access_level": "repository_files",
+   "primary": true
+  },
+  {
+   "id": "S004",
+   "type": "preprint",
+   "title": "FlexGlue: Sparse-to-Dense Feature Matching and Visual Disambiguation",
+   "authors": [
+    "Philipp Lindenberger",
+    "Paul-Edouard Sarlin",
+    "Ondrej Miksik",
+    "Marc Pollefeys"
+   ],
+   "year": 2026,
+   "url": "https://arxiv.org/abs/2610.32976",
+   "identifiers": {
+    "arxiv": "2610.32976"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "mcp__arxiv__search_paper_text, mcp__arxiv__read_paper_section",
+   "access_level": "full_text",
+   "primary": true
+  },
+  {
+   "id": "S005",
+   "type": "benchmark",
+   "title": "Kaggle API: IMC 2025 Ongoing leaderboard and team submissions",
+   "authors": [
+    "Kaggle"
+   ],
+   "year": 2026,
+   "url": "https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing/leaderboard",
+   "identifiers": {
+    "cli": "kaggle competitions leaderboard/submissions image-matching-challenge-2025-ongoing"
+   },
+   "retrieved_at": "2026-12-06",
+   "accessed_via": "kaggle CLI 2.2.5",
+   "access_level": "web_page",
+   "primary": true
+  }
+ ],
+ "claims": [
+  {
+   "id": "C001",
+   "statement": "Our Kaggle pipeline pins FlexGlue at commit 99920296d082..., which is the upstream head (2026-11-10, 'Never exit after layer 1') and therefore already includes the 2026-11-03 'Fix distance threshold frame' commit. An upstream bug fix cannot explain the 10k hidden loss.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S001"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S001",
+     "location": "line 25",
+     "quote": "\"FlexGlue\": (\"https://github.com/cvg/FlexGlue.git\", \"99920296d082c9405ebfd612d674efe288e74881\")"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "negative",
+   "applicability": "Rules out one hypothesis for the 10k train/hidden divergence.",
+   "uncertainty": "Upstream head identity relies on the implementation-analyst's GitHub read (C201).",
+   "recorded_by": "lead",
+   "recorded_at": "2026-12-06",
+   "audited_by": "lead"
+  },
+  {
+   "id": "C002",
+   "statement": "No public notebook for IMC 2025 Ongoing has run since 2026-06-13; neither 77-point team has a public notebook, so their recipes are not observable via Kaggle code.",
+   "claim_type": "observed",
+   "category": "other",
+   "source_ids": [
+    "S002"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S002",
+     "location": "CLI output, top row",
+     "quote": "rameenraees/image-matching-challenge-by-rameen ... 2026-06-13 09:44:19"
+    }
+   ],
+   "impact": "medium",
+   "verification_status": "verified_primary",
+   "polarity": "negative",
+   "applicability": "RQ-01 cannot be answered from public code; discussion threads were unreadable to web tools.",
+   "uncertainty": "Kernel listing may omit private or unlinked notebooks; discussion tab not read.",
+   "recorded_by": "lead",
+   "recorded_at": "2026-12-06"
+  },
+  {
+   "id": "C003",
+   "statement": "The installed pycolmap 4.2.1 exposes global_mapping(database_path, image_path, output_path, options) -> dict[int, Reconstruction] ('global SfM (GLOMAP)'), plus bundle_adjustment, triangulate_points, IncrementalTriangulator, estimate_and_refine_absolute_pose, align_reconstructions_via_* and pose-prior BA. A global-mapper arm and a retriangulate+global-BA refinement arm need no new packages.",
+   "claim_type": "observed",
+   "category": "implementation",
+   "source_ids": [
+    "S003"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S003",
+     "location": "pycolmap.global_mapping.__doc__",
+     "quote": "Recover 3D points and camera poses using global SfM (GLOMAP)"
+    }
+   ],
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "polarity": "positive",
+   "applicability": "Makes candidate solver arms cheap to pilot on CPU kernels with cached matches.",
+   "uncertainty": "Same functions assumed in the Linux Kaggle wheel (same version string 4.2.1); not re-checked on Kaggle.",
+   "recorded_by": "lead",
+   "recorded_at": "2026-12-06",
+   "audited_by": "lead",
+   "audit_waiver_reason": "Direct local introspection by the lead; the evidence-verifier re-checks wheel parity."
+  },
+  {
+   "id": "C004",
+   "statement": "FlexGlue Table 5 and Section 4.5 do not state the detector, matching mode, pair selection, covisibility threshold or mapper for the 10k IMC2025 row (74.07 ongoing); the text says only 'FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning'. The 4k row uses 4096 DaD keypoints.",
+   "claim_type": "observed",
+   "category": "method",
+   "source_ids": [
+    "S004"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S004",
+     "location": "Section 4.5 Multi-view estimation, Results",
+     "quote": "FlexGlue with 10k keypoints outperforms the top leaderboard entry by 8 points without extensive tuning"
+    }
+   ],
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "polarity": "neutral",
+   "applicability": "The paper's 10k recipe cannot be copied exactly; our 10k design (two-pass upgrade) is not the paper's design.",
+   "uncertainty": "Supplementary material beyond the arXiv HTML was not checked.",
+   "recorded_by": "lead",
+   "recorded_at": "2026-12-06",
+   "audited_by": "lead",
+   "audit_waiver_reason": "Lead read the primary text directly; verifier asked to re-check."
+  },
+  {
+   "id": "C005",
+   "statement": "Kaggle API on 2026-12-06: leaderboard 77.90008 (Philipp Lindenberger, 2026-11-12), 77.16102 (2026-12-05), 70.41630, 68.04043 (us), 67.69936. Our submissions: M8 4k 68.04043; M11 10k upgrade 63.23221; M14 strict-swap PENDING.",
+   "claim_type": "observed",
+   "category": "performance",
+   "source_ids": [
+    "S005"
+   ],
+   "evidence_locations": [
+    {
+     "source_id": "S005",
+     "location": "CLI leaderboard and submissions output",
+     "quote": "59389004 ... M11 10k upgrade pass (train 75.22) ... COMPLETE 63.23221"
+    }
+   ],
+   "performance_context": {
+    "dataset": "IMC 2025 Ongoing hidden test",
+    "metric": "Kaggle score (harmonic mean of mAA and clustering, averaged over folders)",
+    "setting": "combined ongoing leaderboard",
+    "hardware": "Kaggle T4x2",
+    "baseline": "M8 68.04043",
+    "value": "77.90 / 77.16 / 70.42 / 68.04 / 63.23"
+   },
+   "impact": "high",
+   "verification_status": "verified_primary",
+   "polarity": "neutral",
+   "applicability": "Defines the gap: +2.38 to 3rd, +9.12 to 2nd.",
+   "uncertainty": "Leaderboard moves daily.",
+   "recorded_by": "lead",
+   "recorded_at": "2026-12-06",
+   "audited_by": "lead",
+   "audit_waiver_reason": "Direct API read."
+  }
+ ]
+}

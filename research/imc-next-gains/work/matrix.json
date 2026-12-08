@@ -1,0 +1,154 @@
+{
+ "criteria": [
+  {
+   "id": "gain",
+   "name": "Expected hidden-score gain",
+   "weight": 0.35,
+   "definition": "Expected improvement of the hidden leaderboard score if executed well. 1 = <=0 or likely negative; 5 = plausibly >= +2.4 (3rd place).",
+   "higher_is_better": true
+  },
+  {
+   "id": "transfer",
+   "name": "Transfer robustness / downside safety",
+   "weight": 0.2,
+   "definition": "Likelihood the change transfers to hidden without regressions (folder-level monotone, fallback, evidence across seeds). 1 = repeats a refuted pattern or can lose several points; 5 = cannot lose more than noise by construction.",
+   "higher_is_better": true
+  },
+  {
+   "id": "evidence",
+   "name": "Strength of supporting evidence",
+   "weight": 0.1,
+   "definition": "Quality of evidence that the mechanism works on IMC-like data. 1 = hypothesis only; 5 = measured on our data or on the same board.",
+   "higher_is_better": true
+  },
+  {
+   "id": "time",
+   "name": "Deliverable within 1-2 weeks by 2 students",
+   "weight": 0.15,
+   "definition": "Engineering + pilot + hidden validation fit inside the deadline. 1 = >2 weeks or blocked; 5 = <=3 days.",
+   "higher_is_better": true
+  },
+  {
+   "id": "gpu",
+   "name": "Fit to ~30 GPU-h/week experiment budget and 9 h runtime",
+   "weight": 0.1,
+   "definition": "GPU quota and runtime headroom. 1 = needs most of the budget or risks the 9 h limit; 5 = pilots on free CPU kernels, negligible runtime.",
+   "higher_is_better": true
+  },
+  {
+   "id": "novel",
+   "name": "Identifiable own component for the course report",
+   "weight": 0.05,
+   "definition": "Secondary priority (brief). 1 = pure parameter toggles; 5 = a clearly original, defensible method component.",
+   "higher_is_better": true
+  },
+  {
+   "id": "licence",
+   "name": "Licence cleanliness",
+   "weight": 0.05,
+   "definition": "1 = depends on unverified or restrictive weights; 5 = only BSD/MIT/Apache code and weights or the accepted status quo.",
+   "higher_is_better": true
+  }
+ ],
+ "candidates": [
+  {
+   "id": "A",
+   "name": "M8 unchanged + best-of seed re-draws on the hidden board",
+   "tags": [
+    "baseline"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Precision stack on cached 4k matches: resolution-aware keypoint budget + final-BA hardening, folder fallback",
+   "tags": [
+    "hybrid"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Fragmentation-triggered densification (10k only where the 4k model is fragmented/under-registered)",
+   "tags": [
+    "ambitious"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Conservative metric-aware scene split of merged models",
+   "tags": [
+    "ambitious"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Paper-faithful single-pass 10k re-attempt (RaCo, covis 0.9)",
+   "tags": [
+    "ambitious"
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Targeted rescue of unregistered images (rotation/crop re-match + absolute-pose registration)",
+   "tags": [
+    "hybrid"
+   ]
+  }
+ ],
+ "scores": {
+  "A": {
+   "gain": 2,
+   "transfer": 5,
+   "evidence": 3,
+   "time": 5,
+   "gpu": 3,
+   "novel": 1,
+   "licence": 5
+  },
+  "B": {
+   "gain": 3,
+   "transfer": 3,
+   "evidence": 3,
+   "time": 4,
+   "gpu": 5,
+   "novel": 3,
+   "licence": 5
+  },
+  "C": {
+   "gain": 3,
+   "transfer": 2,
+   "evidence": 3,
+   "time": 3,
+   "gpu": 4,
+   "novel": 3,
+   "licence": 5
+  },
+  "D": {
+   "gain": 3,
+   "transfer": 2,
+   "evidence": 2,
+   "time": 3,
+   "gpu": 5,
+   "novel": 4,
+   "licence": 5
+  },
+  "E": {
+   "gain": 2,
+   "transfer": 1,
+   "evidence": 1,
+   "time": 2,
+   "gpu": 1,
+   "novel": 1,
+   "licence": 3
+  },
+  "F": {
+   "gain": 2,
+   "transfer": 3,
+   "evidence": 1,
+   "time": 3,
+   "gpu": 3,
+   "novel": 3,
+   "licence": 5
+  }
+ },
+ "perturbation": 0.2
+}
